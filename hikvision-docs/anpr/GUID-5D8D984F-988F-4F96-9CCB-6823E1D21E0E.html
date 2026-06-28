@@ -1,0 +1,184 @@
+
+<!DOCTYPE html
+  PUBLIC "" "about:legacy-compat">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:whc="http://www.daksys.com/webhelp/components" xml:lang="en-us" lang="en-us">
+	<head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />        
+      <meta name="copyright" content="(C) Copyright 2005" /><meta name="DC.rights.owner" content="(C) Copyright 2005" /><meta name="DC.Type" content="reference" /><meta name="DC.Title" content="XML_ITCCap" /><meta name="abstract" content="XML message about intelligent traffic capability" /><meta name="description" content="XML message about intelligent traffic capability" /><meta name="DC.Relation" scheme="URI" content="GUID-7B43AD5E-EC45-47B2-89A3-A8371A5A3A93.html" /><meta name="DC.Format" content="XHTML" /><meta name="DC.Identifier" content="GUID-5D8D984F-988F-4F96-9CCB-6823E1D21E0E" /><meta name="DC.Language" content="en-US" /><title>XML_ITCCap</title><!--  Generated with dksgen version 19.0, build number 2017042020.  --><meta http-equiv="X-UA-Compatible" content="IE=edge,Chrome=1" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta http-equiv="X-UA-Compatible" content="IE=edge,Chrome=1" /><meta name="wh-path2root" content="index.html" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/resources/css/commonltr.css?buildId=2017042020" />
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/resources/css/webhelp_responsive_topic.css?buildId=2017042020" />
+		<!-- Latest compiled and minified Bootstrap CSS -->
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/resources/bootstrap/css/bootstrap.min.css" />
+		<!-- Bootstrap Optional theme -->
+		<link rel="stylesheet" href="daksys-webhelp/resources/bootstrap/css/bootstrap-theme.min.css" />
+		<link rel="stylesheet" href="daksys-webhelp/resources/js/jquery-ui.min.css" />
+		<!-- Changes and comments, as side-notes  -->
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/resources/css/p-side-notes.css?buildId=2017042020" />
+		<!-- Template default styles  -->
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/template/resources/css/wt_default.css?buildId=2017042020" />
+		<!-- Expand-collapse support styles  -->
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/template/resources/css/wt_expand.css?buildId=2017042020" />
+		<script type="text/javascript" src="daksys-webhelp/resources/js/jquery-3.1.1.min.js">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/localization/strings.js?buildId=2017042020">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/localization.js?buildId=2017042020">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/parseuri.js?buildId=2017042020">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/jquery.cookie.js">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/jquery-ui.min.js">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/jquery.highlight-3.js">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/browserDetect.js">
+			<!---->
+		</script>
+		<!-- BnStart No37 -->
+		<script type="text/javascript" src="daksys-webhelp/resources/js/image-resize.js">
+			<!---->
+		</script>
+		<!-- BnStart No37 -->
+		<!-- Skin resources -->
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/template/variants/tiles/custom/skin.css?buildId=2017042020" /><link rel="stylesheet" type="text/css" href="daksys-webhelp/template/variants/tiles/custom/watermark.css?buildId=2017042020" />
+		<!-- EXM-36950 - Expand the args.hdf parameter here -->
+		
+		<!-- EXM-36950 - webhelp.fragment.head :topic -->
+		
+	</head>
+	<body class="wh_topic_page frmBody" id="GUID-5D8D984F-988F-4F96-9CCB-6823E1D21E0E" onload="topicOnload()">
+		<!-- get_lang -->
+		<div id="lang" style="display:none">en-US</div><div id="mapoutputclass" style="display:none"></div>
+		<input hidden="hidden" id="UDCode" value="" /><input hidden="hidden" id="UDTrademark" value="" /><input hidden="hidden" id="Trademark" value="" />
+		<div class="content_area" id="content_area">
+			<div id="container_body" class="container">
+				<div id="container_body_right">
+					<div class="row">
+						<div id="contentArea">
+							<div class=" wh_topic_content body ">
+    <h1 class="title topictitle1">XML_ITCCap</h1>
+
+
+<div class="body refbody"><p class="shortdesc">XML message about intelligent traffic capability</p>
+
+<div class="section" id="GUID-5D8D984F-988F-4F96-9CCB-6823E1D21E0E__GUID-52839A0F-9FD8-40E1-B4E6-5A0228D2935B">
+            <pre class="pre codeblock">&lt;ITCCap version="2.0" xmlns="http://www.isapi.org/ver20/XMLSchema"&gt; 
+  &lt;isSupportITC&gt;&lt;!—dependent, xs:boolean--&gt;&lt;/isSupportITC&gt;
+  &lt;isSupportITCStatus&gt; 
+    &lt;!--req, xs:boolean, whether it supports device status--&gt;
+  &lt;/isSupportITCStatus&gt;
+  &lt;isSupportIllegalDictionary&gt;
+    &lt;!--req, xs:boolean, whether it supports traffic violation dictionary--&gt;
+  &lt;/isSupportIllegalDictionary&gt;
+  &lt;isSupportVehicleDetection&gt;
+    &lt;!--dep, xs: boolean, whether it supports vehicle detection--&gt;
+  &lt;/isSupportVehicleDetection&gt;
+  &lt;isSupportHVTVehicleDetection&gt;&lt;!--dependent, xs:boolean--&gt;&lt;/isSupportHVTVehicleDetection&gt;
+  &lt;isSupportlicencePlateAuditData&gt;&lt;!--optional, xs:boolean--&gt;&lt;/isSupportlicencePlateAuditData&gt;
+  &lt;isSupportSearchLPListAudit&gt;&lt;!--optional, xs:boolean--&gt;&lt;/isSupportSearchLPListAudit&gt;
+  &lt;isSupportEvidenceDictionary&gt;
+    &lt;!--req, xs: boolean, whether it supports traffic law enforcement dictionary--&gt;
+  &lt;/isSupportEvidenceDictionary&gt;
+  &lt;isSupportITCSetUp&gt;
+    &lt;!--req, xs:boolean, whether it supports installation parameters--&gt;
+  &lt;/isSupportITCSetUp&gt;
+  &lt;isSupportTrafficParam&gt;
+    &lt;!--req, xs:boolean, whether it supports vehicle counting statistics--&gt;
+  &lt;/isSupportTrafficParam&gt;
+  &lt;isSupportManualCap&gt;
+    &lt;!--req, xs:boolean, whether it supports manual capture--&gt;
+  &lt;/isSupportManualCap&gt;
+  &lt;isSupportIllegalUploadPic&gt;
+    &lt;!--req, xs:boolean, whether it supports uploading pictures--&gt;
+  &lt;/isSupportIllegalUploadPic&gt;
+  &lt;isSupportContinueCap&gt;
+    &lt;!--req, xs:boolean, whether it supports continuous capture--&gt;
+  &lt;/isSupportContinueCap&gt;
+  &lt;isSupportWiper&gt;
+    &lt;!--req, xs:boolean, whether it supports wiper--&gt;
+  &lt;/isSupportWiper&gt;
+  &lt;isSupportEntranceCap&gt;
+    &lt;!--optional, xs:boolean, whether it supports entrance and exit functions--&gt;
+  &lt;/isSupportEntranceCap&gt;
+  &lt;isSupportPlateRecognitionParam&gt;
+    &lt;!--req, xs:boolean, whether it supports license plate recognition parameters--&gt;
+  &lt;/isSupportPlateRecognitionParam&gt;
+  &lt;isSupportSyncSignalOutput&gt;
+    &lt;!--req, xs:boolean,whether it supports output parameters--&gt; 
+  &lt;/isSupportSyncSignalOutput&gt;
+  &lt;isSupportSyncPower&gt;
+    &lt;!--req, xs:boolean, whether it supports signal light synchronization--&gt;
+  &lt;/isSupportSyncPower&gt;
+  &lt;isSupportImageMerge&gt;
+    &lt;!--req, xs:boolean, whether it supports picture composition--&gt;
+  &lt;/isSupportImageMerge&gt;
+  &lt;isSupportCabinetParam&gt;
+    &lt;!--req, xs:boolean, whether it supports device cabinet alarm--&gt;
+  &lt;/isSupportCabinetParam&gt;
+  &lt;isSupportCarFeatureParam&gt;
+    &lt;!--req, xs:boolean, whether it supports vehicle features--&gt; 
+  &lt;/isSupportCarFeatureParam&gt;
+  &lt;isSupportLightCorrect&gt;
+    &lt;!--req, xs:boolean, whether it supports exporting illegal action codes--&gt;
+  &lt;/isSupportLightCorrect&gt;
+  &lt;isSupportSnapshot&gt;
+    &lt;!--req, xs:boolean, whether it supports image capture resolution--&gt;
+  &lt;/isSupportSnapshot&gt;
+  &lt;isSupportIllegalCodeData&gt;
+    &lt;!--req, xs:boolean, whether it supports signal light correction--&gt;
+  &lt;/isSupportIllegalCodeData&gt;
+  &lt;isSupportNetStorage&gt;
+    &lt;!--req, xs:boolean, whether it supports network storage--&gt;
+  &lt;/isSupportNetStorage&gt;
+  &lt;isSupportAlgorithmsVersion&gt;
+    &lt;!--req, xs:boolean, whether it supports getting algorithm library status--&gt;
+  &lt;/isSupportAlgorithmsVersion&gt;
+  &lt;isSupportAlgorithmsState&gt;
+    &lt;!--req, xs:boolean, whether it supports getting algorithm library version--&gt;
+  &lt;/isSupportAlgorithmsState&gt;
+  &lt;isSupportPlateCorrection&gt;
+    &lt;!--opt, xs:boolean, whether it supports manual license plate correction--&gt;
+  &lt;/isSupportPlateCorrection&gt;
+  &lt;isSupportRadarSetUp&gt;
+    &lt;!--req, xs:boolean, whether it supports radar construction parameters--&gt;
+  &lt;/isSupportRadarSetUp&gt;
+  &lt;isSupportRadarMeasurement&gt;
+    &lt;!--opt, xs:boolean, whether it supports radar measurement configuration--&gt;
+  &lt;/isSupportRadarMeasurement&gt;
+&lt;/ITCCap&gt;</pre>
+
+        </div>
+
+</div>
+
+
+</div>
+							
+							
+							
+						</div>
+						<nav role="navigation" class="col-lg-4 col-md-4 col-sm-4 col-xs-12 navbar" id="wh_side_toc" style="display:none">
+							<div class=" wh_side_toc "><ul class="hidden-print"><li><span class="topicref"><a href="GUID-7B43AD5E-EC45-47B2-89A3-A8371A5A3A93.html">Request and Response Messages</a></span><ul class="nav nav-list"><li><span class="topicref"><a href="GUID-1D7CA810-E507-4AF9-92A0-BCB318384BE1.html">JSON_Filtration</a></span></li><li><span class="topicref"><a href="GUID-4D7E632E-13C5-4AFE-9BFB-1E020B5E449F.html">JSON_ResponseStatus</a></span></li><li><span class="topicref"><a href="GUID-D119F79C-3A62-4EFC-8483-0CBCC2B82284.html">XML_Desc_ITDeviceAbility</a></span></li><li><span class="topicref"><a href="GUID-328FC5AD-38EA-4409-9E75-996279BF2A46.html">XML_EventNotificationAlert_ANPR</a></span></li><li><span class="topicref"><a href="GUID-1E12E922-06E7-4D59-94F8-1455B970BAAE.html">XML_EventTriggerCapType</a></span></li><li><span class="topicref"><a href="GUID-DC6B9540-35EE-4529-812C-EADCA8E6B11E.html">XML_EventTriggersCap</a></span></li><li class="active"><span class="topicref">XML_ITCCap</span></li><li><span class="topicref"><a href="GUID-E72EEFB8-5041-4C76-9DE9-49422BC1D6B4.html">XML_ITDeviceAbility</a></span></li><li><span class="topicref"><a href="GUID-FA2DAEAD-111C-47A1-8024-8A1EAD86F81A.html">XML_LPListAuditSearchDescription</a></span></li><li><span class="topicref"><a href="GUID-4D73E030-47C1-4910-920A-7CB154031085.html">XML_LPListAuditSearchResult</a></span></li><li><span class="topicref"><a href="GUID-7568B3DA-6D04-4AD5-A8FD-97A71F4AB8E5.html">XML_ResponseStatus</a></span></li><li><span class="topicref"><a href="GUID-CADF8BF5-F6E5-465D-9FCF-A7CE96F60D69.html">XML_SubscribeEvent</a></span></li><li><span class="topicref"><a href="GUID-8649E92A-4698-45EC-BFB2-B163D2706EB6.html">XML_TrafficChannelCap</a></span></li></ul></li></ul></div>
+						</nav>
+					</div>
+				</div>
+			</div>
+		</div> 
+		<!-- Latest compiled and minified JavaScript -->
+		<script type="text/javascript" src="daksys-webhelp/resources/bootstrap/js/bootstrap.min.js"></script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/hik_topic.js"></script>
+		<!-- <script type="text/javascript" src="${daksys-webhelp-template-dir}/resources/js/wt_default.js?buildId=${daksys-webhelp-build-number}" /> -->
+		<!-- Expand/collapse support -->
+		<script type="text/javascript" src="daksys-webhelp/template/resources/js/wt_expand.js?buildId=2017042020"></script>
+		
+		
+	</body>
+</html>

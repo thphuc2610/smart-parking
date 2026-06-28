@@ -1,0 +1,182 @@
+
+<!DOCTYPE html
+  PUBLIC "" "about:legacy-compat">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:whc="http://www.daksys.com/webhelp/components" xml:lang="en-us" lang="en-us">
+	<head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />        
+      <meta name="copyright" content="(C) Copyright 2005" /><meta name="DC.rights.owner" content="(C) Copyright 2005" /><meta name="DC.Type" content="reference" /><meta name="DC.Title" content="/ISAPI/Traffic/channels/&lt;ID&gt;/searchLPListAudit" /><meta name="abstract" content="Search for license plate list by channel." /><meta name="description" content="Search for license plate list by channel." /><meta name="DC.Relation" scheme="URI" content="GUID-7F93DE9D-5A02-4217-9D10-DB469B8A5E4E.html" /><meta name="DC.Format" content="XHTML" /><meta name="DC.Identifier" content="GUID-21C3260F-187C-4D00-B65C-A2D2BCED3EBB" /><meta name="DC.Language" content="en-US" /><title>/ISAPI/Traffic/channels/&lt;ID&gt;/searchLPListAudit</title><!--  Generated with dksgen version 19.0, build number 2017042020.  --><meta http-equiv="X-UA-Compatible" content="IE=edge,Chrome=1" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta http-equiv="X-UA-Compatible" content="IE=edge,Chrome=1" /><meta name="wh-path2root" content="index.html" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/resources/css/commonltr.css?buildId=2017042020" />
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/resources/css/webhelp_responsive_topic.css?buildId=2017042020" />
+		<!-- Latest compiled and minified Bootstrap CSS -->
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/resources/bootstrap/css/bootstrap.min.css" />
+		<!-- Bootstrap Optional theme -->
+		<link rel="stylesheet" href="daksys-webhelp/resources/bootstrap/css/bootstrap-theme.min.css" />
+		<link rel="stylesheet" href="daksys-webhelp/resources/js/jquery-ui.min.css" />
+		<!-- Changes and comments, as side-notes  -->
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/resources/css/p-side-notes.css?buildId=2017042020" />
+		<!-- Template default styles  -->
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/template/resources/css/wt_default.css?buildId=2017042020" />
+		<!-- Expand-collapse support styles  -->
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/template/resources/css/wt_expand.css?buildId=2017042020" />
+		<script type="text/javascript" src="daksys-webhelp/resources/js/jquery-3.1.1.min.js">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/localization/strings.js?buildId=2017042020">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/localization.js?buildId=2017042020">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/parseuri.js?buildId=2017042020">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/jquery.cookie.js">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/jquery-ui.min.js">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/jquery.highlight-3.js">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/browserDetect.js">
+			<!---->
+		</script>
+		<!-- BnStart No37 -->
+		<script type="text/javascript" src="daksys-webhelp/resources/js/image-resize.js">
+			<!---->
+		</script>
+		<!-- BnStart No37 -->
+		<!-- Skin resources -->
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/template/variants/tiles/custom/skin.css?buildId=2017042020" /><link rel="stylesheet" type="text/css" href="daksys-webhelp/template/variants/tiles/custom/watermark.css?buildId=2017042020" />
+		<!-- EXM-36950 - Expand the args.hdf parameter here -->
+		
+		<!-- EXM-36950 - webhelp.fragment.head :topic -->
+		
+	</head>
+	<body class="wh_topic_page frmBody" id="GUID-21C3260F-187C-4D00-B65C-A2D2BCED3EBB" onload="topicOnload()">
+		<!-- get_lang -->
+		<div id="lang" style="display:none">en-US</div><div id="mapoutputclass" style="display:none"></div>
+		<input hidden="hidden" id="UDCode" value="" /><input hidden="hidden" id="UDTrademark" value="" /><input hidden="hidden" id="Trademark" value="" />
+		<div class="content_area" id="content_area">
+			<div id="container_body" class="container">
+				<div id="container_body_right">
+					<div class="row">
+						<div id="contentArea">
+							<div class=" wh_topic_content body ">
+    <h1 class="title topictitle1">/ISAPI/Traffic/channels/&lt;ID&gt;/searchLPListAudit</h1>
+
+
+<div class="body refbody"><p class="shortdesc">Search for license plate list by channel.</p>
+
+<div class="section" id="GUID-21C3260F-187C-4D00-B65C-A2D2BCED3EBB__GUID-ED9F87E6-15E1-4637-98F7-8D11FF91E06E"><h2 class="title sectiontitle">Request URI Definition</h2>
+      
+      
+<table cellpadding="4" cellspacing="0" summary="" id="GUID-21C3260F-187C-4D00-B65C-A2D2BCED3EBB__GUID-9F146384-EAD2-451C-8E54-F789A05C4561" class="table" frame="border" border="1" rules="all"><caption><span class="tablecap">Table 1 POST /ISAPI/Traffic/channels/&lt;ID&gt;/searchLPListAudit</span></caption>
+          
+          
+          <tbody class="tbody">
+            <tr>
+              <td class="entry" valign="top" width="28.57142857142857%">
+                <p class="p"><span class="keyword parmname">Method</span></p>
+
+              </td>
+
+              <td class="entry" valign="top" width="71.42857142857143%">
+                <p class="p"><span class="ph synph">POST</span></p>
+
+              </td>
+
+            </tr>
+
+            <tr>
+              <td class="entry" valign="top" width="28.57142857142857%">
+                <p class="p"><span class="keyword parmname">Description</span></p>
+
+              </td>
+
+              <td class="entry" valign="top" width="71.42857142857143%">
+                <p class="p">Search for license plate list by channel.</p>
+
+              </td>
+
+            </tr>
+
+            <tr>
+              <td class="entry" valign="top" width="28.57142857142857%">
+                <p class="p"><span class="keyword parmname">Query</span></p>
+
+              </td>
+
+              <td class="entry" valign="top" width="71.42857142857143%">
+                <p class="p">None</p>
+
+              </td>
+
+            </tr>
+
+            <tr>
+              <td class="entry" valign="top" width="28.57142857142857%">
+                <p class="p"><span class="keyword parmname">Request</span></p>
+
+              </td>
+
+              <td class="entry" valign="top" width="71.42857142857143%">
+                <p class="p"><a class="xref" href="GUID-FA2DAEAD-111C-47A1-8024-8A1EAD86F81A.html#GUID-FA2DAEAD-111C-47A1-8024-8A1EAD86F81A" title="LPListAuditSearchDescription message in XML format">XML_LPListAuditSearchDescription</a></p>
+
+              </td>
+
+            </tr>
+
+            <tr>
+              <td class="entry" valign="top" width="28.57142857142857%">
+                <p class="p"><span class="keyword parmname">Response</span></p>
+
+              </td>
+
+              <td class="entry" valign="top" width="71.42857142857143%">
+                <p class="p"><a class="xref" href="GUID-4D73E030-47C1-4910-920A-7CB154031085.html#GUID-4D73E030-47C1-4910-920A-7CB154031085" title="LPListAuditSearchResult message in XML format">XML_LPListAuditSearchResult</a></p>
+
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+
+    </div>
+
+    <div class="section" id="GUID-21C3260F-187C-4D00-B65C-A2D2BCED3EBB__GUID-CE95A1B0-654D-4535-873D-8A905561D3BE"><h2 class="title sectiontitle">Remarks</h2>
+      
+      <p class="p">The &lt;<span class="keyword parmname">ID</span>&gt; in the request URI refers to
+        the channel ID.</p>
+
+    </div>
+
+</div>
+
+
+</div>
+							
+							
+							
+						</div>
+						<nav role="navigation" class="col-lg-4 col-md-4 col-sm-4 col-xs-12 navbar" id="wh_side_toc" style="display:none">
+							<div class=" wh_side_toc "><ul class="hidden-print"><li><span class="topicref"><a href="GUID-7F93DE9D-5A02-4217-9D10-DB469B8A5E4E.html">Request URIs</a></span><ul class="nav nav-list"><li><span class="topicref"><a href="GUID-5677D552-FD1B-4FE7-B3C4-37659AA62D0B.html">/ISAPI/ITC/capability</a></span></li><li><span class="topicref"><a href="GUID-749A8FD3-9A1F-4938-AF35-3CE7DAA12F8D.html">/ISAPI/Traffic/channels/&lt;ID&gt;/capabilities</a></span></li><li><span class="topicref"><a href="GUID-91362CC2-5DBA-46E3-A9C0-054F482EF93E.html">/ISAPI/Traffic/channels/&lt;ID&gt;/licensePlate/filtration?format=json</a></span></li><li class="active"><span class="topicref">/ISAPI/Traffic/channels/&lt;ID&gt;/searchLPListAudit</span></li></ul></li></ul></div>
+						</nav>
+					</div>
+				</div>
+			</div>
+		</div> 
+		<!-- Latest compiled and minified JavaScript -->
+		<script type="text/javascript" src="daksys-webhelp/resources/bootstrap/js/bootstrap.min.js"></script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/hik_topic.js"></script>
+		<!-- <script type="text/javascript" src="${daksys-webhelp-template-dir}/resources/js/wt_default.js?buildId=${daksys-webhelp-build-number}" /> -->
+		<!-- Expand/collapse support -->
+		<script type="text/javascript" src="daksys-webhelp/template/resources/js/wt_expand.js?buildId=2017042020"></script>
+		
+		
+	</body>
+</html>

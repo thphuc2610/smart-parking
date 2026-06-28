@@ -1,0 +1,647 @@
+
+<!DOCTYPE html
+  PUBLIC "" "about:legacy-compat">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:whc="http://www.daksys.com/webhelp/components" xml:lang="en-us" lang="en-us">
+	<head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />        
+      <meta name="copyright" content="(C) Copyright 2005" /><meta name="DC.rights.owner" content="(C) Copyright 2005" /><meta name="DC.Type" content="reference" /><meta name="DC.Title" content="XML_ITDeviceAbility" /><meta name="abstract" content="ITDeviceAbility message in XML format." /><meta name="description" content="ITDeviceAbility message in XML format." /><meta name="DC.Relation" scheme="URI" content="GUID-7B43AD5E-EC45-47B2-89A3-A8371A5A3A93.html" /><meta name="DC.Format" content="XHTML" /><meta name="DC.Identifier" content="GUID-E72EEFB8-5041-4C76-9DE9-49422BC1D6B4" /><meta name="DC.Language" content="en-US" /><title>XML_ITDeviceAbility</title><!--  Generated with dksgen version 19.0, build number 2017042020.  --><meta http-equiv="X-UA-Compatible" content="IE=edge,Chrome=1" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta http-equiv="X-UA-Compatible" content="IE=edge,Chrome=1" /><meta name="wh-path2root" content="index.html" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/resources/css/commonltr.css?buildId=2017042020" />
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/resources/css/webhelp_responsive_topic.css?buildId=2017042020" />
+		<!-- Latest compiled and minified Bootstrap CSS -->
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/resources/bootstrap/css/bootstrap.min.css" />
+		<!-- Bootstrap Optional theme -->
+		<link rel="stylesheet" href="daksys-webhelp/resources/bootstrap/css/bootstrap-theme.min.css" />
+		<link rel="stylesheet" href="daksys-webhelp/resources/js/jquery-ui.min.css" />
+		<!-- Changes and comments, as side-notes  -->
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/resources/css/p-side-notes.css?buildId=2017042020" />
+		<!-- Template default styles  -->
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/template/resources/css/wt_default.css?buildId=2017042020" />
+		<!-- Expand-collapse support styles  -->
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/template/resources/css/wt_expand.css?buildId=2017042020" />
+		<script type="text/javascript" src="daksys-webhelp/resources/js/jquery-3.1.1.min.js">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/localization/strings.js?buildId=2017042020">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/localization.js?buildId=2017042020">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/parseuri.js?buildId=2017042020">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/jquery.cookie.js">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/jquery-ui.min.js">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/jquery.highlight-3.js">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/browserDetect.js">
+			<!---->
+		</script>
+		<!-- BnStart No37 -->
+		<script type="text/javascript" src="daksys-webhelp/resources/js/image-resize.js">
+			<!---->
+		</script>
+		<!-- BnStart No37 -->
+		<!-- Skin resources -->
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/template/variants/tiles/custom/skin.css?buildId=2017042020" /><link rel="stylesheet" type="text/css" href="daksys-webhelp/template/variants/tiles/custom/watermark.css?buildId=2017042020" />
+		<!-- EXM-36950 - Expand the args.hdf parameter here -->
+		
+		<!-- EXM-36950 - webhelp.fragment.head :topic -->
+		
+	</head>
+	<body class="wh_topic_page frmBody" id="GUID-E72EEFB8-5041-4C76-9DE9-49422BC1D6B4" onload="topicOnload()">
+		<!-- get_lang -->
+		<div id="lang" style="display:none">en-US</div><div id="mapoutputclass" style="display:none"></div>
+		<input hidden="hidden" id="UDCode" value="" /><input hidden="hidden" id="UDTrademark" value="" /><input hidden="hidden" id="Trademark" value="" />
+		<div class="content_area" id="content_area">
+			<div id="container_body" class="container">
+				<div id="container_body_right">
+					<div class="row">
+						<div id="contentArea">
+							<div class=" wh_topic_content body ">
+    <h1 class="title topictitle1">XML_ITDeviceAbility</h1>
+
+
+<div class="body refbody"><p class="shortdesc">ITDeviceAbility message in XML format.</p>
+
+<div class="section" id="GUID-E72EEFB8-5041-4C76-9DE9-49422BC1D6B4__GUID-A2180B12-1844-4237-9977-4A13ADCD777A">
+            <pre class="pre codeblock">&lt;ITDeviceAbility version="2.0"&gt;&lt;!--capabilities of traffic camera and traffic terminal server--&gt;
+  &lt;channelNO&gt;&lt;!--req, xs:integer, channel No.--&gt;&lt;/channelNO&gt; 
+  &lt;ITCAbility&gt;&lt;!--req, traffic camera capability--&gt; 
+    &lt;IOInNo min="" max=""/&gt; 
+    &lt;!--req, xs:integer, max and min number of IO input ports--&gt; 
+    &lt;IOOutNo min="" max=""/&gt; 
+    &lt;!--req, xs:integer, max and min number of IO output ports--&gt; 
+    &lt;singleIOTriggerNum&gt;4&lt;/singleIOTriggerNum&gt; 
+    &lt;!--req, xs:integer, group number of single IO trigger--&gt; 
+    &lt;lightArrayNum&gt;8&lt;/lightArrayNum&gt; 
+    &lt;!--req, xs:integer, group number of traffic lights--&gt; 
+    &lt;measureArrayNum&gt;4&lt;/measureArrayNum&gt; 
+    &lt;!--req, xs:integer, group number of velocimetry modes--&gt; 
+    &lt;lensMode opt="CCD,CMOS"/&gt; 
+    &lt;!-- Lens mode--&gt; 
+    &lt;PreTrigger&gt; 
+      &lt;enabled&gt;&lt;/enabled&gt; 
+          &lt;!--req, whether it is the original trigger mode, no this node if not support--&gt; 
+        &lt;/PreTrigger&gt; 
+    &lt;triggerMode opt="postIOSpeed,postSingleIO,postRS485,postRS485Radar,postVirtualcoil,epoliceIoTrafficLights,epoliceRS485,peRS485,postNoComityPed, postRedLightPed, videoEpolice"/&gt; 
+    &lt;!--req, trigger mode, the cameras of the version smaller than V3.1 are not support it--&gt; 
+ &lt;support opt="imageOverlayString,calibrateTime,multiNIC,NICBonding,voiceIntercom,IOEnableCfg,FTPExpand"/&gt; 
+    &lt;!--req, bySupport?? 
+    bySupport&amp;0x1??indicates whether support characters overlay configuration extension 
+    bySupport&amp;0x2??indicates whether support extend time correction cofiguration 
+    bySupport&amp;0x4, indicates whether support multi-NIC(multi-NIC segregation 
+    bySupport&amp;0x8, indicates whether support NIC bonding function(network failover) 
+    bySupport&amp;0x10,  indicates whether support voice talk 
+    bySupport&amp;0x20??indicates whether support single IO trigger interface cofiguration 
+    bySupport&amp;0x40??indicates whether support FTP interface extension(support in v3.6)--&gt; 
+&lt;supportMultiRadar opt="postRS485Radar,postVirtualcoil,videoEpolice,postHVT"/&gt; 
+    &lt;!--req, wSupportMultiRadar?? 
+    wSupportMultiRadar&amp;0x1??indicates whether bayonet RS485 radar support  lane associsted with radar  
+wSupportMultiRadar&amp;0x2??indicates whether bayonet virtual coilsupport lane associsted with radar 
+wSupportMultiRadar&amp;0x4??indicates whether hybrid bayonet support lane associsted with radar 
+wSupportMultiRadar&amp;0x8??indicates whether video detection support lane associsted with radar--&gt; 
+&lt;ICRPresetNum min="0" max="8"/&gt;&lt;!--req, ICR preset number (optical filter offset point) byICRPresetNum--&gt; 
+&lt;ICRTimeSlot min="0" max="8"/&gt;&lt;!--req, ICR time slot number??1??8??byICRTimeSlot--&gt; 
+&lt;expandRs485SupportSensor opt="peRS485,epoliceRS485"/&gt; 
+    &lt;!--req, byExpandRs485SupportSensor?? 
+    byExpandRs485SupportSensor &amp;0x1??indicates e-police vehicle inspection support vehicle detector  
+byExpandRs485SupportSensor &amp;0x2??indicates bayonet e-police inspection support detector --&gt;     
+  &lt;expandRs485SupportSignalLampDet opt="videoEpolice,epoliceRS485,peRS485"/&gt; 
+    &lt;!--req, byExpandRs485SupportSignalLampDet?? 
+    byExpandRs485SupportSignalLampDet &amp;0x1??indicates e-police inspection support signal detector 
+byExpandRs485SupportSignalLampDet &amp;0x2??indicates bayonet e-police inspection support external signal detector 
+byExpandRs485SupportSignalLampDet &amp;0x4??indicates video e-police support external signal detector--&gt; 
+
+    &lt;ImageCombine&gt; 
+      &lt;enabled&gt;true&lt;/enabled&gt; 
+      &lt;!--req, it supports the picture mergence, no this node if not support--&gt; 
+    &lt;/ImageCombine&gt; 
+    &lt;TrafficDataUpload&gt; 
+      &lt;UploadType1&gt; 
+        &lt;enabled&gt; 
+          true&lt;/enabled&gt; 
+            &lt;!--req, it supports the uploading mode no.1 (that is, the type supported by intelligent traffic camera, 
+            COMM_UPLOAD_PLATE_RESULT of arming mode), no this node if not support--&gt; 
+          &lt;/UploadType1&gt; 
+      &lt;UploadType2&gt; 
+        &lt;enabled&gt; 
+          true&lt;/enabled&gt; 
+            &lt;!--req, it supports the uploading mode no.2 (that is, the type supported by ITS, 
+            COMM_ITS_PLATE_RESULT of listening mode), no this node if not support--&gt; 
+          &lt;/UploadType2&gt; 
+      &lt;UploadType3&gt; 
+        &lt;enabled&gt; 
+          true&lt;/enabled&gt; 
+            &lt;!--req, it supports the uploading mode no.2 (that is, the type supported by intelligent traffic camera, 
+            COMM_ITS_PLATE_RESULT of arming mode), no this node if not support--&gt; 
+          &lt;/UploadType3&gt; 
+    &lt;/TrafficDataUpload&gt; 
+
+    &lt;VideoLocalRecord&gt; 
+      &lt;enabled&gt;true&lt;/enabled&gt; 
+      &lt;!--req, whether it supports local recording, no this node if not support--&gt; 
+    &lt;/VideoLocalRecord&gt; 
+    &lt;PicLocalStore&gt; 
+      &lt;enabled&gt;true&lt;/enabled&gt; 
+      &lt;!--req, whether it supports local storage of pictures, no this node if not support--&gt; 
+    &lt;/PicLocalStore&gt; 
+    &lt;PlateRecognise&gt; 
+      &lt;enabled&gt;true&lt;/enabled&gt; 
+      &lt;!--req, whether it supports license plate recognition, no this node if not support--&gt; 
+      &lt;regionType opt="rect,polygon"/&gt; 
+      &lt;!--the supported types of license plate recognition area--&gt; 
+      &lt;plateTypeopt opt="standard92,standard02,armedPolice,police,standard92Back,embassy,agricultural,moto"/&gt; 
+      &lt;plateColor opt="blue,yellow,white,black,green"/&gt; 
+      &lt;vehicleType opt="small,big"/&gt; 
+      &lt;bodyworkColor opt="white,silver,gray,black,red,darkblue,blue,yellow,green,brown,pink,violet"/&gt; 
+    &lt;/PlateRecognise&gt; 
+    &lt;imageOverlayString&gt; 
+      &lt;mode1&gt; 
+        &lt;!--opt, the character overlay on the picture of original intelligent traffic camera, no this node if not support--&gt; 
+        &lt;overlayStringType opt="monitor,time,speed,speedRatio,speedLimit,plate,carColor,carLength,carType,laneNum,milliSecond,illegalInfo,redOnTime"/&gt; 
+        &lt;!--opt, monitoring site, time, speed, overspeed ratio, speed limit sign, license plate, color of vehicle, length of vehicle, 
+        vehicle type, traffic lane ID, millisecond, violation information, the time that the red light has been lighted--&gt; 
+      &lt;/mode1&gt; 
+      &lt;mode2&gt; 
+        &lt;!--opt, the character overlay on the picture of ITS or camera of ITS, no this node if not support--&gt; 
+        &lt;overlapType opt="monitor,site,roadNum,instrumentNum,directionNum,directionDes,laneNum,laneDes,capTime,capTimeMilli,plate,carColor,carLength,carType,carBrand,speed,speedRatio,speedLimit,illegalDes,redStart,redStop,redOnTime,securityCode,capCode"/&gt; 
+        &lt;!--opt, monitoring site, location, intersection ID, device ID, direction ID, direction description, lane ID, lane description, 
+        the time of capturing, the time of capturing(millisecond), license plate number, color of vehicle, length of vehicle, vehicle type, 
+        vehicle brands, speed, overspeed ratio, speed limit sign, violation information, the starting time of red light, the ending time of 
+        red light, the time that the red light has been lighted, security code, capturing ID--&gt; 
+        &lt;itemLength min="0" max=""/&gt; 
+        &lt;!--opt, length of character overlay--&gt; 
+        &lt;changeLineNum min="0" max="10"/&gt; 
+        &lt;!--opt, the number of line breaks--&gt; 
+        &lt;spaceNum min="0" max="255"/&gt; 
+        &lt;!--opt, the number of spaces--&gt; 
+        &lt;linePercent min="0" max="100"/&gt; 
+        &lt;!--opt, percentage of overlay line--&gt; 
+        &lt;itemsStlye opt="horizontal,vertical"/&gt; 
+        &lt;!--opt, overlay style: horizontal, vertical --&gt; 
+        &lt;startPosTop min="0" max="2448"/&gt; 
+        &lt;!--opt, the upper coordinate of starting point--&gt; 
+        &lt;startPosLeft min="0" max="2448"/&gt; 
+        &lt;!--opt, the left coordinate of starting point--&gt; 
+        &lt;charStyle opt="SongTi,WeiTi"/&gt; 
+        &lt;!--opt, font type: standard typeface of Chinese, typeface of Wei--&gt; 
+        &lt;charSize opt="16*16,32*32,48*48,64*64"/&gt; 
+        &lt;!--req, font size: 0-32*32(Chinese)/16*32(English), 1-64*64(Chinese)/32*64(English), 2-48*48 --&gt; 
+        &lt;charInterval min="0" max="16"/&gt; 
+        &lt;!--opt, character spacing--&gt; 
+        &lt;ForeClorRGB&gt; 
+            &lt;enabled&gt; 
+              true&lt;/enabled&gt; 
+                &lt;!--opt, whether it supports to adjust RGB value of foreground color, no this node if not support--&gt; 
+        &lt;/ForeClorRGB&gt; 
+        &lt;BackClorRGB&gt; 
+            &lt;enabled&gt; 
+              true&lt;/enabled&gt; 
+                &lt;!--opt, whether it supports to adjust RGB value of background color, no this node if not support--&gt; 
+        &lt;/BackClorRGB&gt; 
+        &lt;ColorSelfAdapt&gt; 
+            &lt;enabled&gt; 
+              true&lt;/enabled&gt; 
+                &lt;!--opt, whether the color is adaptive, no this node if not support--&gt; 
+        &lt;/ColorSelfAdapt&gt; 
+       &lt;itemTypeCustomLength min="0" max="32"/&gt;&lt;!--opt, Custom definition type length(added in NET_ITS_OVERLAP_CFG_V50), it will not be displayed if not supported.--&gt; 
+      &lt;/mode2&gt; 
+    &lt;/imageOverlayString&gt; 
+    &lt;TPSAlarm&gt; 
+      &lt;!--req, whether it supports uploading information of traffic counting, no this node if not support--&gt; 
+      &lt;UploadType1&gt; 
+        &lt;enabled&gt; 
+          true&lt;/enabled&gt; 
+            &lt;!--req, it supports the uploading mode no.2(that is, the type supported by ITS, COMM_ITS_TRAFFIC_COLLECT of listening mode), no this node if not support--&gt; 
+          &lt;/UploadType1&gt; 
+      &lt;UploadType2&gt; 
+        &lt;enabled&gt; 
+          true&lt;/enabled&gt; 
+            &lt;!--req, it supports the uploading mode no.2(that is, the type supported by intelligent traffic camera, COMM_ITS_PLATE_RESULT of arming mode(COMM_ITS_TRAFFIC_COLLECT), no this node if not support--&gt; 
+          &lt;/UploadType2&gt; 
+    &lt;/TPSAlarm&gt; 
+    &lt;CameraSetup&gt; 
+      &lt;!--req, it supports camera mounting configuration, no this node if not support--&gt; 
+      &lt;enabled&gt; 
+        true&lt;/enabled&gt; 
+&lt;/CameraSetup&gt; 
+    &lt;AlarmRecordDown&gt; 
+      &lt;!--req, it supports to download the alarm record, no this node if not support--&gt; 
+      &lt;enabled&gt; 
+        true&lt;/enabled&gt; 
+&lt;/AlarmRecordDown&gt; 
+    &lt;supportMilliCheckTime&gt; 
+      &lt;!--req, support millisecond time correction --&gt; 
+      &lt;enabled&gt;true&lt;/enabled&gt; 
+    &lt;/supportMilliCheckTime&gt; 
+     
+    &lt;SnapStatusDetectCFG&gt; 
+      &lt;!--req, enabled parameter capability of status detection, the corresponding stucture is (NET_DVR_STATUS_DETECTCFG),  the node does not display when there is no support--&gt; 
+      &lt;triggerIODectect opt="true,false"/&gt;&lt;!--req,IO status detection triggered by ITC, true-enable??false-disable--&gt; 
+      &lt;flashOutDetect opt="true,false"/&gt;&lt;!--req,ITC sync-output status detection, true-enable??false-disable--&gt; 
+      &lt;RS485Detect opt="true,false"/&gt;&lt;!--req,ITC RS485 receive status detection, true-enable??false-disable--&gt; 
+      &lt;trafficLightDetect opt="true,false"/&gt;&lt;!--req,ITC traffic light detection, true-enable??false-disable--&gt; 
+    &lt;/SnapStatusDetectCFG&gt; 
+
+    &lt;SnapRadarParam&gt; 
+      &lt;!--req, radar configuration parameter capability, the corresponding stucture is (NET_ITC_RADAR_PARAM),the node does not display when there is no support--&gt; 
+      &lt;radarType opt="noRadar,Andaolei,Olivia,microwave,IOExpanBox,other"/&gt;&lt;!--req,radar type, 0-noRadar,1-Andaolei,2-Olivia,3-microwave, 4-IOExpanBox,0xff-other --&gt; 
+      &lt;levelAngle min="0" max="90"/&gt;&lt;!--req,the angle with horizontal line, 0~90 --&gt; 
+      &lt;radarSensitivity min="0" max="65535"/&gt;&lt;!--req, radar sensitivity, 0~65535 --&gt; 
+      &lt;radarSpeedValidTime min="0" max="2000"/&gt;&lt;!--req, valid time of radar speed [0~2000] --&gt; 
+      &lt;lineCorrectParam min="0.0" max="2.0"/&gt; 
+      &lt;!--req,linear correction parameters --&gt; 
+      &lt;constCorrectParam min="-100" max="100"/&gt; 
+      &lt;!--req,constant correction parameters  --&gt; 
+    &lt;/SnapRadarParam&gt; 
+
+    &lt;SnapEnableCfg&gt; 
+      &lt;!--req,the corresponding stucture is (NET_DVR_SNAPENABLECFG) --&gt; 
+      &lt;plateEnable opt="true,false"/&gt; 
+        &lt;!--req, whether support plate recognition??0-false??1-true --&gt; 
+      &lt;jpegPICSize min="64" max="8196"/&gt; 
+          &lt;!--req Jpeg size[64-8196]--&gt; 
+        &lt;frameFlip opt="noturn,turn"/&gt; 
+            &lt;!--req 0-noturn(no flip) 1-turn(flip)--&gt; 
+        &lt;flipAngle opt="0,90,180,270"/&gt; 
+              &lt;!--req angle of image: 0,90,180,270--&gt; 
+        &lt;lightPhase min="0" max="360"/&gt; 
+                &lt;!--req phase, data range[0, 360]--&gt; 
+        &lt;lightSyncPower opt="noSynchronized,Synchronized"/&gt; 
+                  &lt;!--req whether the signal lamp is synchronized with power supply??0-noSynchronized??1-Synchronized--&gt; 
+        &lt;frequency min="0" max="255"/&gt; 
+                    &lt;!--req signal frequency--&gt; 
+        &lt;uploadSDEnable opt="false,true"/&gt; 
+                      &lt;!--req whether auto upload SD picture: 0-false, 1-true--&gt; 
+        &lt;plateMode opt="videoTrigger,externalTrigger"/&gt; 
+                        &lt;!--req recognition mode parameter: 0-videoTrigger, 1-externalTrigger--&gt; 
+        &lt;uploadInfoFTP opt="false,true"/&gt; 
+                          &lt;!--req whether upload the additional info of capture to FTP: 0-false, 1-true--&gt; 
+        &lt;autoFormatSD opt="false,true"/&gt; 
+                            &lt;!--req whether auto format SD card: 0-false, 1-true--&gt; 
+    &lt;/SnapEnableCfg&gt; 
+
+    &lt;ITCIOoutParam&gt; 
+        &lt;defaultStatus opt="lowlevel,highlevel"/&gt; 
+      &lt;!--req IO default status: 0 - lowlevel??1 - highlevel--&gt; 
+&lt;IOoutStatus opt="lowlevel,highlevel,impulse"/&gt; 
+        &lt;!--req IO valid status: 0 - lowlevel,1 - highlevel,2 - impulse--&gt; 
+&lt;flashMode opt="video,post,illegal"/&gt; 
+          &lt;!--req flash work mode,described by bit: 0-work??1-not work,  bit0 - video, bit1 - post,bit2 - illegal--&gt; 
+&lt;timeDelay min="" max=""/&gt; 
+            &lt;!--req IO valid contious time, unit: us--&gt; 
+&lt;aheadTime min="" max=""/&gt; 
+              &lt;!--req output IO ahead time,unit: us--&gt; 
+&lt;dutyRate min="0" max="40"/&gt; 
+                &lt;!--req rate??[0,40%]--&gt; 
+&lt;detectBrightness opt="false,true"/&gt; 
+                  &lt;!--req auto detect the brightness of enabled flash: 0-false, 1-true&#127;--&gt; 
+&lt;brightnessThreld min="0" max="100"/&gt; 
+    &lt;!--req brightness threld of flash, range:[0,100], flash when higher than threld--&gt; 
+&lt;flashLightEnable opt="false,true"/&gt;&lt;!--req set flash time enable: 0-false, 1-true--&gt; 
+&lt;autoPlateBrightness opt="false,true"/&gt; 
+        &lt;ioWorkMode opt="flashlight,polarizer"/&gt; 
+        &lt;!--IO output port working mode: 0-Flash light, 1- Polarizer--&gt; 
+&lt;/ITCIOoutParam&gt; 
+
+  &lt;CameraSetUpCfg&gt; 
+    &lt;setupHeight min="0" max="65535"/&gt;&lt;!--req setup height/--&gt; 
+      &lt;lensType opt="unKnown,8mm,12mm,16mm,25mm,35mm,50mm"/&gt;&lt;!--req lens type/--&gt; 
+      &lt;setupHeightUnit opt="M,CM"/&gt; 
+        &lt;!--req 0~M,1~CM--&gt; 
+    &lt;sceneDis min="0" max="65535"/&gt;&lt;!--req the horizontal distance between the bottom of image and camera, unit: cm--&gt; 
+      &lt;videoDetCoefficient min="" max=""/&gt;&lt;!--req video test coefficient[0,300]--&gt; 
+    &lt;erectMethod opt="normalinstallation,sideinstallation"/&gt;&lt;!--req, erect mode: 0- normal ??1- side --&gt; 
+      &lt;horFieldAngle min="" max=""/&gt; 
+      &lt;!-- The horizontal filed angle range [0??~360??]--&gt; 
+      &lt;verFieldAngle min="" max=""/&gt; 
+      &lt;!-- The vertical filed angle range [0??~360??]--&gt; 
+  &lt;/CameraSetUpCfg&gt; 
+
+      &lt;PlcCfg&gt; 
+        &lt;PLCEnable opt="false,true"/&gt; 
+        &lt;!--req plate brightness compensation??default to enable????0-close??1-enable--&gt; 
+        &lt;plateExpectBright min="0" max="100"/&gt; 
+        &lt;!--req expectation brightness of plate,?? default to 50??,  data range: [0, 100]--&gt; 
+        &lt;brightChangeEnable opt="false,true"/&gt; 
+        &lt;!--req illumination variation??default to enable????0-close??1-enable --&gt; 
+        &lt;brightChangeThreld min="0" max="100"/&gt; 
+        &lt;!--req brightness change threld ?? default to 50????data range: [0, 100]--&gt; 
+        &lt;tradeOffFlash opt="false,true"/&gt; 
+        &lt;!--req whether consider influence of flash:  0 - no;  1 - yes(default), when use the flash compensation, 1- weaken the enhancement effect of flash brightness, 0 - no --&gt; 
+        &lt;correctFactor min="0" max="100"/&gt; 
+        &lt;!--req correction factor, data range: [0,100], default it to 50 (restore the default value when swicth tradeoff_flash?? --&gt; 
+        &lt;loopStatsEn opt="false,true"/&gt; 
+        &lt;!--req brightness of coil, described by bit: 0- No statistical??1- statistical--&gt; 
+        &lt;PLCBrightOffSet min="0" max="100"/&gt; 
+        &lt;!--req sensitivity of plate brightness compensation(vitual coil mode valid only)??data range: 1- 100--&gt; 
+      &lt;/PlcCfg&gt; 
+
+      &lt;CabinetAlarmParamCfg&gt; 
+        &lt;supportCabinetNum min="0" max="8"/&gt; 
+        &lt;cabinetNameLen min="0" max="32"/&gt; 
+        &lt;associateIO opt="1,2,3,4,0xff"/&gt; 
+        &lt;!--req 1-4??0xff?? 1-4: IO channel, 0xff- disable--&gt; 
+        &lt;cabinetState opt="lowlevel,hightlevel"/&gt; 
+        &lt;!--req 0- lowlevel, 1- highlevel--&gt; 
+        &lt;alarmIntervalTime min="1" max="60"/&gt; 
+          &lt;!--req data range: 1-60??uint: s --&gt; 
+        &lt;/CabinetAlarmParamCfg&gt; 
+     
+       &lt;ExceptionAlarmITC&gt; 
+          &lt;exceptionType opt="diskError,nicBroken,ipConflict,sensors,signalDetector"/&gt; 
+          &lt;alarmHandleType opt="monitor,audio,center,alarmout,picture,wirelesslight,uploadftp"/&gt;&lt;!--req, handle ,picture: capture and send mail--&gt; 
+       &lt;/ExceptionAlarmITC&gt; 
+       &lt;ICRCFG&gt; 
+        &lt;autoCtrlTime&gt;4&lt;/autoCtrlTime&gt; 
+        &lt;ICRPreset&gt;2&lt;/ICRPreset&gt; 
+           &lt;switchType opt="no,auto,manual,time,algorithmAuto"/&gt; 
+           &lt;!--0 ~ Not switch, 1- Auto switch, 2~Manually switch,3~Scheduling switch??4~Auto-arithmetic--&gt; 
+           &lt;AlgorithmAutoSwitch&gt; 
+               &lt;detThreshold min="" max="" def=""/&gt;&lt;!--Check the threshold, range[0~100], default:58--&gt; 
+               &lt;unBrightnessThreshold min="" max="" def=""/&gt;&lt;!--Abnormal brightness, range[0~255],default:12 --&gt; 
+           &lt;/AlgorithmAutoSwitch&gt; 
+       &lt;/ICRCFG&gt; 
+
+       &lt;ITCFTP&gt; 
+       &lt;ItcFtpTypeCond&gt; 
+       &lt;workMode opt="ftp1,ftp2"/&gt;&lt;!--req 0-FTP1(main FTP)??1-FTP2( backupFTP)--&gt; 
+       &lt;/ItcFtpTypeCond&gt; 
+       &lt;ItcFtpCfg&gt; 
+       &lt;enableFtp opt="true,false"/&gt;&lt;!--req 0-false,1-true--&gt; 
+       &lt;addressType opt="ipaddress,domainname"/&gt;&lt;!--req 0- actual ipv4 ipv6 address, 1-domain--&gt; 
+       &lt;ftpPort min="" max=""/&gt;&lt;!--req ftp port range--&gt; 
+       &lt;domainLen min="" max=""/&gt;&lt;!--req domain length--&gt; 
+       &lt;userNameLen min="" max=""/&gt;&lt;!--req user name length--&gt; 
+       &lt;passwordLen min="" max=""/&gt;&lt;!--req password length--&gt; 
+       &lt;dirLevel opt="rootdirectory,parentdirectory,childdirectory,threedirectory,fourdirectory"/&gt; 
+           &lt;!--req 0 = don't use directory??save in the root directory,1 = use level 1 directory, 2= use level 2 directory, 3 = use level 3 directory, 4=use level 4 directory--&gt; 
+       &lt;uploadDataType opt="all,post,illegal"/&gt;&lt;!--req 0-all,1- post,2-illegal(default to select all when use single FTP, select post when use double FTP)--&gt; 
+        &lt;itemOrder opt="devname,devno,devip,channelname,channelno,time,cardno,plateno,paltecolor,laneno,carspeed,picnumber, 
+                      carnumber,speedlimit,illegalcode,crossnumber,directionnumber"/&gt; 
+       &lt;delimiter opt="_"/&gt;&lt;!--req separator??general: '_'--&gt; 
+       &lt;topDirMode opt="deviceName,deviceNO,deviceIP,monitor,time,timeday,violatetype,direction,place ,channelName,channelNo,LaneNo,custom"/&gt; 
+           &lt;!--req 0x1 = use device name,0x2 = use device number,0x3 =use device IP??0x4=use monitor point,0x5=use time(year month), 0x6=use time(year month day), 
+           0x7=violation type,0x8= direction,0x9=location,0xa=channel name,0xb=channel number,0xc=lane number; 0xff=automatic--&gt; 
+       &lt;subDirMode opt="deviceName,deviceNO,deviceIP,monitor,time,timeday,violatetype,direction,place ,channelName,channelNo,LaneNo,custom"/&gt; 
+       &lt;threeDirMode opt="deviceName,deviceNO,deviceIP,monitor,time,timeday,violatetype,direction,place ,channelName,channelNo,LaneNo,custom"/&gt; 
+       &lt;fourDirMode opt="deviceName,deviceNO,deviceIP,monitor,time,timeday,violatetype,direction,place ,channelName,channelNo,LaneNo,custom"/&gt; 
+       &lt;topCustomDirLen min="" max=""/&gt;&lt;!--req customized length of level 1 directory--&gt; 
+       &lt;subCustomDirLen min="" max=""/&gt;&lt;!--req customized length of level 2 directory --&gt; 
+       &lt;threeCustomDirLen min="" max=""/&gt;&lt;!--req customized length of level 3 directory--&gt; 
+       &lt;fourCustomDirLen min="" max=""/&gt;&lt;!--req customized length of level 4 directory--&gt; 
+       &lt;/ItcFtpCfg&gt; 
+
+       &lt;/ITCFTP&gt; 
+
+      &lt;GPSDATACFG&gt; 
+          &lt;gpsDataMode opt="auto,manual"/&gt; 
+          &lt;!--Getting GPS data,  0-Auto??1-Manual--&gt; 
+          &lt;longitudeType opt="east,west"/&gt;&lt;!--Longitude: 0- East longitude??1-West longitude--&gt; 
+          &lt;latitudeType opt="north,south"/&gt;&lt;!--latitude: 0-South latitude??1-North latitude--&gt; 
+          &lt;Longitude&gt; 
+              &lt;degree min="0" max="180"/&gt; 
+              &lt;minute min="0" max="60"/&gt; 
+              &lt;sec min="0" max="60"/&gt; 
+          &lt;/Longitude&gt; 
+          &lt;Latitude&gt; 
+              &lt;degree min="0" max="180"/&gt; 
+              &lt;minute min="0" max="60"/&gt; 
+              &lt;sec min="0" max="60"/&gt; 
+          &lt;/Latitude&gt; 
+      &lt;/GPSDATACFG&gt; 
+
+  &lt;/ITCAbility&gt; 
+  &lt;ITSAbility&gt; 
+    &lt;cameraAmount&gt; 
+      &lt;!--req, xs:integer, the maximum number of supported cameras--&gt; 
+    &lt;/cameraAmount&gt; 
+    &lt;storeAmount&gt; 
+      &lt;!--req, xs:integer, the maximum amount of supported data storage--&gt; 
+    &lt;/storeAmount&gt; 
+    &lt;ImageCombine&gt; 
+      &lt;enabled&gt;true&lt;/enabled&gt; 
+      &lt;!--req, it supports picture mergence, no this node if not support--&gt; 
+    &lt;/ImageCombine&gt; 
+    &lt;TrafficDataUpload&gt; 
+      &lt;UploadType1&gt; 
+        &lt;enabled&gt; 
+          true&lt;/enabled&gt; 
+            &lt;!--req, it supports the uploading mode no.1 (that is, the type supported by intelligent traffic camera, COMM_UPLOAD_PLATE_RESULT of arming mode), no this node if not support--&gt; 
+          &lt;/UploadType1&gt; 
+      &lt;UploadType2&gt; 
+        &lt;enabled&gt; 
+          true&lt;/enabled&gt; 
+            &lt;!--req, it supports the uploading mode no.2 (that is, the type supported by ITS, COMM_ITS_PLATE_RESULT of listening mode), no this node if not support--&gt; 
+          &lt;/UploadType2&gt; 
+      &lt;UploadType3&gt; 
+        &lt;enabled&gt; 
+          true&lt;/enabled&gt; 
+            &lt;!--req, it supports the uploading mode no.2 (that is, the type supported by intelligent traffic camera, COMM_ITS_PLATE_RESULT of arming mode), no this node if not support--&gt; 
+          &lt;/UploadType3&gt; 
+    &lt;/TrafficDataUpload&gt; 
+    &lt;VideoLocalRecord&gt; 
+      &lt;enabled&gt; 
+        true&lt;!--req, it supports local recording, no this node if not support--&gt; 
+      &lt;/enabled&gt; 
+    &lt;/VideoLocalRecord&gt; 
+    &lt;PicLocalStore&gt; 
+      &lt;enabled&gt; 
+        true&lt;!--req, it supports local storage of pictures, no this node if not support--&gt; 
+      &lt;/enabled&gt; 
+    &lt;/PicLocalStore&gt; 
+    &lt;PlateRecognise&gt; 
+      &lt;enabled&gt; 
+        true&lt;!--req, whether it supports license plate recognition, no this node if not support--&gt; 
+      &lt;/enabled&gt; 
+      &lt;regionType opt="rect,polygon"/&gt; 
+      &lt;!-- the supported types of license plate recognition area--&gt; 
+      &lt;plateTypeopt opt="standard92,standard02,armedPolice,police,standard92Back,embassy,agricultural,moto"/&gt; 
+      &lt;plateColor opt="blue,yellow,white,black,green"/&gt; 
+      &lt;vehicleType opt="small,big"/&gt; 
+      &lt;bodyworkColor opt="white,silver,gray,black,red,darkblue,blue,yellow,green,brown,pink,violet"/&gt; 
+    &lt;/PlateRecognise&gt; 
+    &lt;imageOverlayString&gt; 
+      &lt;mode1&gt; 
+        &lt;!--opt, the character overlay on the picture of original intelligent traffic camera, no this node if not support--&gt; 
+        &lt;overlayStringType opt="monitor,time,speed,speedRatio,speedLimit,plate,carColor,carLength,carType,laneNum,milliSecond,illegalInfo,redOnTime"/&gt; 
+        &lt;!--opt, monitoring site, time, speed, overspeed ratio, speed limit sign, license plate, color of vehicle, length of vehicle, 
+        vehicle type, traffic lane ID, millisecond, violation information, the time that the red light has been lighted--&gt; 
+      &lt;/mode1&gt; 
+      &lt;mode2&gt; 
+        &lt;!--opt, the character overlay on the picture of ITS or camera of ITS, no this node if not support--&gt; 
+        &lt;overlapType opt="monitor,site,roadNum,instrumentNum,directionNum,directionDes,laneNum,laneDes,capTime,capTimeMilli,plate,carColor,carLength,carType,carBrand,speed,speedRatio,speedLimit,illegalDes,redStart,redStop,redOnTime,securityCode,capCode"/&gt; 
+        &lt;!--opt, monitoring site, location, intersection ID, device ID, direction ID, direction description, lane ID, lane description, 
+        the time of capturing, the time of capturing(millisecond), license plate number, color of vehicle, length of vehicle, vehicle type, 
+        vehicle brands, speed, overspeed ratio, speed limit sign, violation information, the starting time of red light, the ending time of 
+        red light, the time that the red light has been lighted, security code, capturing ID--&gt; 
+        &lt;itemLength min="0" max=""/&gt; 
+        &lt;!--opt, length of character overlay--&gt; 
+        &lt;changeLineNum min="0" max="10"/&gt; 
+          &lt;!--opt, the number of line breaks--&gt; 
+          &lt;spaceNum min="0" max="255"/&gt; 
+          &lt;!--opt, the number of spaces--&gt; 
+          &lt;linePercent min="0" max="100"/&gt; 
+          &lt;!--opt, percentage of overlay line--&gt; 
+          &lt;itemsStlye opt="horizontal,vertical"/&gt; 
+          &lt;!--opt, overlay style: horizontal, vertical--&gt; 
+          &lt;startPosTop min="0" max="2448"/&gt; 
+          &lt;!--opt, the upper coordinate of starting point--&gt; 
+          &lt;startPosLeft min="0" max="2448"/&gt; 
+          &lt;!--opt, the left coordinate of starting point--&gt; 
+          &lt;charStyle opt="SongTi,WeiTi"/&gt; 
+          &lt;!--opt, font type: standard typeface of Chinese, typeface of Wei--&gt; 
+          &lt;charSize opt="16*16,32*32,48*48,64*64"/&gt; 
+          &lt;!--req, font size: 0-32*32(Chinese)/16*32(English), 1-64*64(Chinese)/32*64(English), 2-48*48 --&gt; 
+          &lt;charInterval min="0" max="16"/&gt; 
+          &lt;!--opt, character spacing--&gt; 
+          &lt;ForeClorRGB&gt; 
+            &lt;enabled&gt; 
+              true&lt;/enabled&gt; 
+                &lt;!--opt, whether it supports to adjust RGB value of foreground color, no this node if not support--&gt; 
+              &lt;/ForeClorRGB&gt; 
+          &lt;BackClorRGB&gt; 
+            &lt;enabled&gt; 
+              true&lt;/enabled&gt; 
+                &lt;!--opt, whether it supports to adjust RGB value of background color, no this node if not support--&gt; 
+              &lt;/BackClorRGB&gt; 
+          &lt;ColorSelfAdapt&gt; 
+            &lt;enabled&gt; 
+              true&lt;/enabled&gt; 
+                &lt;!--opt, whether the color is adaptive, no this node if not support--&gt; 
+              &lt;/ColorSelfAdapt&gt; 
+        &lt;/mode2&gt; 
+    &lt;/imageOverlayString&gt; 
+    &lt;TPSAlarm&gt; 
+      &lt;!--req, whether it supports uploading information of traffic counting, no this node if not support--&gt; 
+      &lt;UploadType1&gt; 
+        &lt;enabled&gt; 
+          true&lt;/enabled&gt; 
+            &lt;!--req, it supports the uploading mode no.2 (it supports the uploading mode no.2(that is, the type supported by ITS, COMM_ITS_TRAFFIC_COLLECT of listening mode), no this node if not support--&gt; 
+          &lt;/UploadType1&gt; 
+      &lt;UploadType2&gt; 
+        &lt;enabled&gt; 
+          true&lt;/enabled&gt; 
+            &lt;!--req, it supports the uploading mode no.2 (that is, the type supported by intelligent traffic camera, COMM_ITS_TRAFFIC_COLLECT of arming mode,no this node if not support--&gt; 
+          &lt;/UploadType2&gt; 
+    &lt;/TPSAlarm&gt; 
+    &lt;CameraSetup&gt; 
+      &lt;!--req, it supports camera mounting configuration, no this node if not support--&gt; 
+      &lt;enabled&gt; 
+        true&lt;/enabled&gt; 
+    &lt;/CameraSetup&gt; 
+   &lt;!--req,park project --&gt; 
+    &lt;LampCtrlInfo&gt; 
+      &lt;lampCtrlMode opt="inlayLamp,externalLamp"/&gt; 
+      &lt;!--req, lamp control mode??1-internal lamp??2-external lamp--&gt; 
+      &lt;ctrlChannelIndex min="" max=""/&gt; 
+      &lt;!--req alternate control channel number--&gt; 
+      &lt;inlayLampCtrlMode&gt; 
+        &lt;!--req internal lamp control mode --&gt; 
+        &lt;lampStateCtrlNum min="" max=""/&gt; 
+        &lt;!--req range of park space supported--&gt; 
+        &lt;parkInlayInfo&gt; 
+          &lt;enable opt="false,true"/&gt; 
+          &lt;!--req,whether enable, true-enable, false-disable--&gt; 
+          &lt;flicker opt="false,true"/&gt; 
+          &lt;!--req,whether flash, true-flash??false- no flash--&gt; 
+          &lt;lampColor opt="close,red,green,yellow,blue,magenta,cyan,white"/&gt; 
+          &lt;!--req 0- none 1-red 2-green 3-yellow 4-blue 5-pink 6-cyan 7-white--&gt; 
+        &lt;/parkInlayInfo&gt; 
+      &lt;/inlayLampCtrlMode&gt; 
+      &lt;externalLampCtrlMode&gt; 
+        &lt;!--req external lamp control mode --&gt; 
+        &lt;maxParkNum min="" max=""/&gt; 
+        &lt;!--req park space number--&gt; 
+        &lt;parkInfoType opt="normalParkIOstate,normalNoParkIOstate,specialParkIOstate,noSpecialParkIOstate"/&gt; 
+          &lt;parkExternalSubinfo&gt; 
+            &lt;enable opt="false,true"/&gt; 
+            &lt;!--req,whether enable, true-enable??false-disable--&gt; 
+            &lt;flicker opt="false,true"/&gt; 
+            &lt;!--req,whether flash, true-flash??false-no flash--&gt; 
+            &lt;IOstate opt="lowLevel,hightLevel"/&gt; 
+            &lt;!--req,level, 0-low level??1-high level(valid external lamp)--&gt; 
+          &lt;/parkExternalSubinfo&gt; 
+        &lt;/externalLampCtrlMode&gt; 
+    &lt;/LampCtrlInfo&gt; 
+
+    &lt;parkSpaceAttributeParam&gt; 
+      &lt;maxParkNum min="" max=""/&gt; 
+      &lt;!--req park number--&gt; 
+      &lt;parkSpaceInfo&gt; 
+        &lt;parkSpaceAttribute opt="normalPack,specialPack"/&gt; 
+        &lt;!-- 0~normal pack 1~special pack--&gt; 
+      &lt;/parkSpaceInfo&gt; 
+    &lt;/parkSpaceAttributeParam&gt; 
+
+    &lt;lampExternalCfg&gt; 
+      &lt;enable opt="false,true"/&gt; 
+      &lt;!--req,whethe enable, true-enable??false-disable--&gt; 
+      &lt;lampState&gt; 
+        &lt;flicker opt="false,true"/&gt; 
+        &lt;!--req,whether flash, true-flash??false-no flash--&gt; 
+        &lt;IONo opt="IO1,IO2,IO3"/&gt; 
+        &lt;!--req 1~IO1,2~IO2,4~IO3 --&gt; 
+      &lt;/lampState&gt; 
+    &lt;/lampExternalCfg&gt; 
+
+    &lt;compelCaptureCfg&gt; 
+      &lt;parkIndex opt="parkPlace1,parkPlace2,parkPlace3,parkPlace4"/&gt; 
+      &lt;!-- park number from left to right 1,2,3,4--&gt; 
+    &lt;/compelCaptureCfg&gt; 
+
+    &lt;externalControlAlarm&gt; 
+      &lt;lampState&gt; 
+        &lt;flicker opt="false,true"/&gt; 
+        &lt;!--req,whether flash, true-flash??false- no flash--&gt; 
+        &lt;IONo opt="IO1,IO2,IO3"/&gt; 
+        &lt;!--req 1~IO1,2~IO2,4~IO3 --&gt; 
+      &lt;/lampState&gt; 
+      &lt;externalBeginTime&gt;true&lt;/externalBeginTime&gt; 
+      &lt;!--req whether support external begin time uploading --&gt; 
+    &lt;/externalControlAlarm&gt; 
+&lt;ManualSnap&gt; 
+&lt;!-- req, 3.7 added--&gt; 
+      &lt;osdEnable&gt;true&lt;/osdEnable&gt; 
+&lt;!-- req, capture OSD supports force closing--&gt; 
+&lt;laneNo min="1" man="6" /&gt; 
+    &lt;!-- req, vehicle lane No.--&gt; 
+  &lt;/ManualSnap&gt; 
+  &lt;/ITSAbility&gt; 
+&lt;/ITDeviceAbility&gt;</pre>
+
+        </div>
+
+<div class="example" id="GUID-E72EEFB8-5041-4C76-9DE9-49422BC1D6B4__GUID-EE338069-925C-4DFE-BE6B-A8702EF40B8D">Enter an example to illustrate your reference here (optional).</div>
+
+</div>
+
+
+</div>
+							
+							
+							
+						</div>
+						<nav role="navigation" class="col-lg-4 col-md-4 col-sm-4 col-xs-12 navbar" id="wh_side_toc" style="display:none">
+							<div class=" wh_side_toc "><ul class="hidden-print"><li><span class="topicref"><a href="GUID-7B43AD5E-EC45-47B2-89A3-A8371A5A3A93.html">Request and Response Messages</a></span><ul class="nav nav-list"><li><span class="topicref"><a href="GUID-1D7CA810-E507-4AF9-92A0-BCB318384BE1.html">JSON_Filtration</a></span></li><li><span class="topicref"><a href="GUID-4D7E632E-13C5-4AFE-9BFB-1E020B5E449F.html">JSON_ResponseStatus</a></span></li><li><span class="topicref"><a href="GUID-D119F79C-3A62-4EFC-8483-0CBCC2B82284.html">XML_Desc_ITDeviceAbility</a></span></li><li><span class="topicref"><a href="GUID-328FC5AD-38EA-4409-9E75-996279BF2A46.html">XML_EventNotificationAlert_ANPR</a></span></li><li><span class="topicref"><a href="GUID-1E12E922-06E7-4D59-94F8-1455B970BAAE.html">XML_EventTriggerCapType</a></span></li><li><span class="topicref"><a href="GUID-DC6B9540-35EE-4529-812C-EADCA8E6B11E.html">XML_EventTriggersCap</a></span></li><li><span class="topicref"><a href="GUID-5D8D984F-988F-4F96-9CCB-6823E1D21E0E.html">XML_ITCCap</a></span></li><li class="active"><span class="topicref">XML_ITDeviceAbility</span></li><li><span class="topicref"><a href="GUID-FA2DAEAD-111C-47A1-8024-8A1EAD86F81A.html">XML_LPListAuditSearchDescription</a></span></li><li><span class="topicref"><a href="GUID-4D73E030-47C1-4910-920A-7CB154031085.html">XML_LPListAuditSearchResult</a></span></li><li><span class="topicref"><a href="GUID-7568B3DA-6D04-4AD5-A8FD-97A71F4AB8E5.html">XML_ResponseStatus</a></span></li><li><span class="topicref"><a href="GUID-CADF8BF5-F6E5-465D-9FCF-A7CE96F60D69.html">XML_SubscribeEvent</a></span></li><li><span class="topicref"><a href="GUID-8649E92A-4698-45EC-BFB2-B163D2706EB6.html">XML_TrafficChannelCap</a></span></li></ul></li></ul></div>
+						</nav>
+					</div>
+				</div>
+			</div>
+		</div> 
+		<!-- Latest compiled and minified JavaScript -->
+		<script type="text/javascript" src="daksys-webhelp/resources/bootstrap/js/bootstrap.min.js"></script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/hik_topic.js"></script>
+		<!-- <script type="text/javascript" src="${daksys-webhelp-template-dir}/resources/js/wt_default.js?buildId=${daksys-webhelp-build-number}" /> -->
+		<!-- Expand/collapse support -->
+		<script type="text/javascript" src="daksys-webhelp/template/resources/js/wt_expand.js?buildId=2017042020"></script>
+		
+		
+	</body>
+</html>

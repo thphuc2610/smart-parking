@@ -1,0 +1,583 @@
+
+<!DOCTYPE html
+  PUBLIC "" "about:legacy-compat">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:whc="http://www.daksys.com/webhelp/components" xml:lang="en-us" lang="en-us">
+	<head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />        
+      <meta name="copyright" content="(C) Copyright 2005" /><meta name="DC.rights.owner" content="(C) Copyright 2005" /><meta name="DC.Type" content="reference" /><meta name="DC.Title" content="XML_EventNotificationAlert_ANPR" /><meta name="abstract" content="XML message about ANPR results" /><meta name="description" content="XML message about ANPR results" /><meta name="DC.Relation" scheme="URI" content="GUID-7B43AD5E-EC45-47B2-89A3-A8371A5A3A93.html" /><meta name="DC.Format" content="XHTML" /><meta name="DC.Identifier" content="GUID-328FC5AD-38EA-4409-9E75-996279BF2A46" /><meta name="DC.Language" content="en-US" /><title>XML_EventNotificationAlert_ANPR</title><!--  Generated with dksgen version 19.0, build number 2017042020.  --><meta http-equiv="X-UA-Compatible" content="IE=edge,Chrome=1" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta http-equiv="X-UA-Compatible" content="IE=edge,Chrome=1" /><meta name="wh-path2root" content="index.html" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/resources/css/commonltr.css?buildId=2017042020" />
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/resources/css/webhelp_responsive_topic.css?buildId=2017042020" />
+		<!-- Latest compiled and minified Bootstrap CSS -->
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/resources/bootstrap/css/bootstrap.min.css" />
+		<!-- Bootstrap Optional theme -->
+		<link rel="stylesheet" href="daksys-webhelp/resources/bootstrap/css/bootstrap-theme.min.css" />
+		<link rel="stylesheet" href="daksys-webhelp/resources/js/jquery-ui.min.css" />
+		<!-- Changes and comments, as side-notes  -->
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/resources/css/p-side-notes.css?buildId=2017042020" />
+		<!-- Template default styles  -->
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/template/resources/css/wt_default.css?buildId=2017042020" />
+		<!-- Expand-collapse support styles  -->
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/template/resources/css/wt_expand.css?buildId=2017042020" />
+		<script type="text/javascript" src="daksys-webhelp/resources/js/jquery-3.1.1.min.js">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/localization/strings.js?buildId=2017042020">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/localization.js?buildId=2017042020">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/parseuri.js?buildId=2017042020">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/jquery.cookie.js">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/jquery-ui.min.js">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/jquery.highlight-3.js">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/browserDetect.js">
+			<!---->
+		</script>
+		<!-- BnStart No37 -->
+		<script type="text/javascript" src="daksys-webhelp/resources/js/image-resize.js">
+			<!---->
+		</script>
+		<!-- BnStart No37 -->
+		<!-- Skin resources -->
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/template/variants/tiles/custom/skin.css?buildId=2017042020" /><link rel="stylesheet" type="text/css" href="daksys-webhelp/template/variants/tiles/custom/watermark.css?buildId=2017042020" />
+		<!-- EXM-36950 - Expand the args.hdf parameter here -->
+		
+		<!-- EXM-36950 - webhelp.fragment.head :topic -->
+		
+	</head>
+	<body class="wh_topic_page frmBody" id="GUID-328FC5AD-38EA-4409-9E75-996279BF2A46" onload="topicOnload()">
+		<!-- get_lang -->
+		<div id="lang" style="display:none">en-US</div><div id="mapoutputclass" style="display:none"></div>
+		<input hidden="hidden" id="UDCode" value="" /><input hidden="hidden" id="UDTrademark" value="" /><input hidden="hidden" id="Trademark" value="" />
+		<div class="content_area" id="content_area">
+			<div id="container_body" class="container">
+				<div id="container_body_right">
+					<div class="row">
+						<div id="contentArea">
+							<div class=" wh_topic_content body ">
+    <h1 class="title topictitle1">XML_EventNotificationAlert_ANPR</h1>
+
+
+<div class="body refbody"><p class="shortdesc">XML message about ANPR results</p>
+
+<div class="section" id="GUID-328FC5AD-38EA-4409-9E75-996279BF2A46__GUID-91F92BFB-A312-4740-BC7C-D39054F3AC23">
+      
+            <pre class="pre codeblock">&lt;EventNotificationAlert version="2.0" xmlns="http://www.isapi.org/ver20/XMLSchema"&gt;&lt;!--required, xs:object, ANPR result--&gt;
+  &lt;ipAddress&gt;&lt;!--required, xs:string, IPv4 address of the device that triggers the alarm--&gt;&lt;/ipAddress&gt;
+  &lt;ipv6Address&gt;&lt;!--optional, xs:string, IPv6 address of the device that triggers the alarm--&gt;&lt;/ipv6Address&gt;
+  &lt;portNo&gt;&lt;!--optional, xs:integer, port No. of the device that triggers the alarm--&gt;&lt;/portNo&gt;
+  &lt;protocol&gt;&lt;!--required, xs:string, transmission communication protocol type: HTTP, HTTPS, EHome. The value should be HTTP when ISAPI protocol is transmitted via EZVIZ protocol. The value should be EHome when ISAPI protocol is transmitted via ISUP--&gt;&lt;/protocol&gt;
+  &lt;macAddress&gt;&lt;!--optional, xs:string, MAC address--&gt;&lt;/macAddress&gt;
+  &lt;dynChannelID&gt;&lt;!--optional, xs:string, digital channel No.--&gt;&lt;/dynChannelID&gt;
+  &lt;channelID&gt;&lt;!--optional, xs:string, channel (video channel) number of the device that triggers the alarm--&gt;&lt;/channelID&gt;
+  &lt;releatedChannelList&gt;&lt;!--optional, xs:string, list of channels linked with the alarm (the same alarm source). These channels, which are used to display live view or playback when the platform receives alarms, and that whose number is the value of &lt;<span class="keyword parmname">channelID</span>&gt; are in the same camera. Multiple channel No. should be separated by commas--&gt;&lt;/releatedChannelList&gt;
+  &lt;dateTime&gt;
+    &lt;!--required, xs:datetime, alarm triggering time, e.g., 2017-04-22T15:39:01+08:00--&gt;
+  &lt;/dateTime&gt;
+  &lt;activePostCount&gt;&lt;!--required, xs:integer, times that the same alarm has been uploaded--&gt;&lt;/activePostCount&gt;
+  &lt;eventType&gt;&lt;!--required, xs:string, event types, here it should be "ANPR"--&gt;&lt;/eventType&gt;
+  &lt;eventState&gt;&lt;!--required, xs:string, continuous event's status: active (valid event), inactive (invalid event)--&gt;&lt;/eventState&gt;
+  &lt;eventDescription&gt;&lt;!--required, xs:string, event description--&gt;&lt;/eventDescription&gt;
+  &lt;channelName&gt;&lt;!--optional, xs:string, channel name--&gt;&lt;/channelName&gt;
+  &lt;deviceID&gt;&lt;!--optional, xs:string, device ID, which should be returned when the alarm is uploaded via ISUP--&gt;&lt;/deviceID&gt;
+  &lt;ANPR&gt;&lt;!--optional, xs:object, ANPR alarm information. This node is valid only when the value of &lt;<span class="keyword parmname">eventType</span>&gt; is ANPR--&gt;
+    &lt;region&gt;&lt;!--optional, xs:string, region. For details, refer to Region Code--&gt;&lt;/region&gt;
+    &lt;country&gt;&lt;!--optional, xs:string, country/region. For details, refer to Country/Region Code--&gt;&lt;/country&gt;
+    &lt;area&gt;&lt;!--optional, xs:string, regions in United Arab Emirates: FJR (Al Fujayrah), AD (Abu Dhabi,), unknown, UMW (Umm Al Qaiwain), other, AM (Ajman), RAK (Ras Al Khaimah), DB (Dubai), SJ (Sharjah)--&gt;&lt;/area&gt;
+    &lt;licensePlate&gt;&lt;!--required, xs:string, license plate number: "noPlate" (vehicle without license plate), "unknown" (no license plate recognized), "XXXXXX" (recognized license plate number). The maximum string size is 32 bytes--&gt;&lt;/licensePlate&gt;
+    &lt;line&gt;&lt;!--required, xs:integer, recognized lane number--&gt;&lt;/line&gt;
+    &lt;direction&gt;&lt;!--optional, xs:string, license plate recognition direction: "reverse", "forward", "unknown"--&gt;&lt;/direction&gt;
+    &lt;confidenceLevel&gt;&lt;!--required, xs:integer, confidence level, which ranges from 0 to 100--&gt;&lt;/confidenceLevel&gt;
+    &lt;plateType&gt;&lt;!--optional, xs:string, license plate type: "unknown", "92TypeCivil"-92 civil vehicle, "92FarmVehicle"-civil vehicle two-line license plate, "arm"-police vehicle, "upDownMilitay"-military vehicle (up/down format), "92TypeArm"-92 armed police vehicle, "leftRightMilitay"-military vehicle (left/right format), "02TypePersonalized"-02 personalized vehicle, "yellowTwoLine"-yellow two-line license plate, "04NewMilitay"-04 new military vehicle, "embassy"-embassy car, "oneLineArm"-new armed police vehicle with one-line structure, "twoLineArm"-new armed police vehicle with two-line structure, "yellow1225FarmVehicle"-yellow agricultural vehicle with 1225 structure, "green1325FarmVehicle"-green agricultural vehicle with 1325 structure, "yellow1325FarmVehicle"-yellow agricultural vehicle with 1325 structure, "motorola"-motorcycle, "newEnergy"-new energy vehicle license plate, "civilAviation"-civil aviation license plate, "coach"-driver-training car, "tempTravl"-temporary license plate car, "trailer", "consulate"-consulate car, "hongKongMacao"-vehicle entering and exiting Hong Kong and Macao, "tempEntry"-temporary entry car, "emergency"-emergency license plate, "oneLineArmHeadquarters"-armed police headquarter license plate (one-line), "twoLineArmHeadquarters"-armed police headquarter license plate (two-line)--&gt;&lt;/plateType&gt;
+    &lt;plateColor&gt;
+      &lt;!--optional, xs:string, license plate color: "black", "blue", "golden", "orange", "red", "yellow", "white", "unknow", "other", "newEnergyYellowGreen" (new energy green and yellow), "civilAviationBlack" (civil aviation black), "civilAviationGreen" (civil aviation green), "green", "mixedColor" (mixed color), "newEnergyGreen" (new energy green)--&gt;
+    &lt;/plateColor&gt;
+    &lt;licenseBright&gt;
+      &lt;!--optional, xs:integer, license plate brightness, which ranges from 0 to 255--&gt;
+    &lt;/licenseBright&gt;
+    &lt;Rect&gt;&lt;!--optional, coordinates of the license plate thumbnail in the matched picture. The origin is the upper-left corner of the screen--&gt;
+      &lt;height&gt;&lt;!--required, xs:float, height, value range: [0.000,1.000]--&gt;&lt;/height&gt;
+      &lt;width&gt;&lt;!--required, xs:float, width, value range: [0.000,1.000]--&gt;&lt;/width&gt;
+      &lt;x&gt;&lt;!--required, xs:float, X-coordinate of the upper-left point, value range: [0.000,1.000]--&gt;&lt;/x&gt;
+      &lt;y&gt;&lt;!--required, xs:float, Y-coordinate of the upper-left point, value range: [0.000,1.000]--&gt;&lt;/y&gt;
+    &lt;/Rect&gt;
+    &lt;pilotsafebelt&gt;
+      &lt;!--optional, xs:string, whether the driver is wearing safety belt: "unknown, yes, no"--&gt;
+    &lt;/pilotsafebelt&gt;
+    &lt;vicepilotsafebelt&gt;
+      &lt;!--optional, xs:string, whether the co-driver is wearing safety belt: "unknown, yes, no"--&gt;
+    &lt;/vicepilotsafebelt&gt;
+    &lt;pilotsunvisor&gt;
+      &lt;!--optional, xs:string, whether the driver room's sun visor is open: "unknown, yes, no"--&gt;
+    &lt;/pilotsunvisor&gt;
+    &lt;vicepilotsunvisor&gt;
+      &lt;!--required, xs:string, whether the co-driver room's sun visor is open: "unknown, yes, no"--&gt;
+    &lt;/vicepilotsunvisor&gt;
+    &lt;envprosign&gt;&lt;!--optional, xs:string, whether it is a yellow-label vehicle: "unknown,yes,no"--&gt;&lt;/envprosign&gt;
+    &lt;dangmark&gt;
+      &lt;!--optional, xs:string, whether it is dangerous goods vehicle: "unknown, yes, no"--&gt;
+    &lt;/dangmark&gt;
+    &lt;uphone&gt;
+      &lt;!--optional, xs:string, whether the driver is making call: "unknown, yes, no"--&gt;
+    &lt;/uphone&gt;
+    &lt;pendant&gt;
+      &lt;!--optional, xs:string, whether there is window hangings detected: "unknown, yes, no"--&gt;
+    &lt;/pendant&gt;
+    &lt;tissueBox&gt;
+      &lt;!--optional, xs:string, whether there is tissue box detected: "unknown, yes, no"--&gt;
+    &lt;/tissueBox&gt;
+    &lt;frontChild&gt;
+      &lt;!--optional, xs:string, whether the co-driver is with baby in arm: "unknown, yes, no"--&gt;
+    &lt;/frontChild&gt;
+    &lt;label&gt;
+      &lt;!--optional, xs:string, whether there is label detected: "unknown, yes, no"--&gt;
+    &lt;/label&gt;
+    &lt;decoration&gt;
+      &lt;!--optional, xs:string, whether there is decoration detected: "unknown, yes, no"--&gt;
+    &lt;/decoration&gt;
+    &lt;smoking&gt;
+      &lt;!--optional, xs:string, whether there is smoking detected: "unknown, yes, no"--&gt;
+    &lt;/smoking&gt;
+    &lt;perfumeBox&gt;
+      &lt;!--optional, xs:string, whether there is perfume box detected: "unknown, yes, no"--&gt;
+    &lt;/perfumeBox&gt;
+    &lt;pdvs&gt;
+      &lt;!--optional, xs:string, whether there is a person sticking out of sunroof: "unknown, yes, no"--&gt;
+    &lt;/pdvs&gt;
+    &lt;helmet&gt;
+      &lt;!--optional, xs:string, whether there is helmet detected: "unknown, yes, no"--&gt;
+    &lt;/helmet&gt;
+    &lt;twoWheelVehicle&gt;
+      &lt;!--optional, xs:string, whether there is two-wheel detected: "unknown, yes, no"--&gt;
+    &lt;/twoWheelVehicle&gt;
+    &lt;threeWheelVehicle&gt;
+      &lt;!--optional, xs:string, whether there is three-wheel detected: "unknown, yes, no"--&gt;
+    &lt;/threeWheelVehicle&gt;
+    &lt;blackness&gt;
+      &lt;!--optional, xs:integer, Ringelmann emittance, which is used for smoke detection--&gt;
+    &lt;/blackness&gt;
+    &lt;plateCharBelieve&gt;
+      &lt;!--optional, xs:string, confidence of the license plate's character, value range: [0,100.00]. The value is accurate to two decimal places. For example, if the confidence of characters in the license plate "ZA12345" is 20, 30, 40, 50, 60, and 70, it indicates that the possibility that the first character recognized is "Z" is 20%, the possibility that the second character recognized is "A" is 30%, and so forth--&gt;
+    &lt;/plateCharBelieve&gt;
+    &lt;speedLimit&gt;
+      &lt;!--optional, xs:integer, maximum speed limit, this node is valid only when overspeeding occurred--&gt;
+    &lt;/speedLimit&gt;
+    &lt;illegalInfo&gt;
+      &lt;!--optional, traffic violation information of the vehicle--&gt;
+      &lt;illegalCode&gt;
+        &lt;!--required, xs:string, violation code--&gt;
+      &lt;/illegalCode&gt;
+      &lt;illegalName&gt;
+        &lt;!--required, xs:string, violation name--&gt;
+      &lt;/illegalName&gt;
+      &lt;illegalDescription&gt;
+        &lt;!--optional, xs:string, violation description--&gt;
+      &lt;/illegalDescription&gt;
+    &lt;/illegalInfo&gt;
+    &lt;vehicleType&gt;
+      &lt;!--optional, xs:string, vehicle type: "SUVMPV" (SUV/MPV), "buggy" (small-sized truck), "bus", "concreteMixer" (concrete mixer), "containerTruck" (container truck), "coupe", "crane", "hatchback", "largeBus" (large-sized bus), "lightTruck" (light truck), "mediumBus" (middle-sized bus), "mediumHeavyTruck" (medium and heavy truck), "miniCar" (mini sedan (transformed to "vehicle")), "minibus", "minitruck", "motorVehicle" (motor vehicle (transformed to "vehicle")), "nonmotorVehicle" (non-motor vehicle (transformed to "threeWheelVehicle")), "oilTankTruck" (oil tank truck), "pedestrian", "pickupTruck" (pickup truck (transformed to "buggy")), "platformTrailer" (platform trailer), "saloon", "slagTruck" (dump truck), "smallCar" (small sedan (transformed to "vehicle")), "threeWheelVehicle" (tricycle), "truck", "twoWheelVehicle" (two wheeler), "unknown", "van", "vehicle" (sedan)--&gt;
+    &lt;/vehicleType&gt;
+    &lt;postPicFileName&gt;
+      &lt;!--optional, xs:string, name of the picture selected as the checkpoint picture when illegal action occurs, "none" refers to not selecting any picture--&gt;
+    &lt;/postPicFileName&gt;
+    &lt;featurePicFileName&gt;
+      &lt;!--optional, xs:string, name of the picture selected as the close-up picture when running the red light in the intersection violation system is detected, "none" refers to not selecting any picture--&gt;
+    &lt;/featurePicFileName&gt;
+    &lt;detectDir&gt;
+      &lt;!--optional, xs:integer, detection direction: 1-upward, 2-downward, 3-bidirectional, 4-westward, 5-northward, 6-eastward, 7-southward, 8-other--&gt;
+    &lt;/detectDir&gt;
+    &lt;detectType&gt;
+      &lt;!--optional, xs:integer, detection type: 1-inductive loop trigger, 2-video trigger, 3-multiple-frame recognition, 4-radar trigger--&gt;
+    &lt;/detectType&gt;
+    &lt;barrierGateCtrlType&gt;
+      &lt;!--optional, xs:integer, whether the barrier gate is opened: 0-opened, 1-not opened--&gt;
+    &lt;/barrierGateCtrlType&gt;
+    &lt;alarmDataType&gt;
+      &lt;!--optional, xs:integer, 0-real-time data, 1-history data--&gt;
+    &lt;/alarmDataType&gt;
+    &lt;dwIllegalTime&gt;
+      &lt;!--optional, xs:integer, violation duration, which is the time difference between the capture time of the last picture and that of the first picture, unit: millisecond--&gt;
+    &lt;/dwIllegalTime&gt;
+    &lt;vehicleInfo&gt;&lt;!--optional, xs:object, vehicle information--&gt;
+      &lt;index&gt;
+        &lt;!--required, xs:integer, vehicle No.--&gt;
+      &lt;/index&gt;
+      &lt;vehicleType&gt;
+        &lt;!--optional, xs:integer, vehicle type: 0-other vehicle, 1-small-sized vehicle, 2-large-sized vehicle, 3-pedestrian trigger, 4-two wheeler trigger, 5-tricycle trigger, 6-motor vehicle trigger--&gt;
+      &lt;/vehicleType&gt;
+      &lt;colorDepth&gt;
+        &lt;!--required, xs:integer, shade of the vehicle color: 0-deep color, 1-light color--&gt;
+      &lt;/colorDepth&gt;
+      &lt;color&gt;
+        &lt;!--required, xs:string, vehicle color: "unknown", "white", "silver"-silvery, "gray", "blacks"-black, "red", "deepBlue"-dark blue, "blue", "yellow", "green", "brown", "pink", "purple", "deepGray"-dark gray, "cyan", "orange"--&gt;
+      &lt;/color&gt;
+      &lt;speed&gt;
+        &lt;!--required, xs:integer, vehicle speed, unit: km/h--&gt;
+      &lt;/speed&gt;
+      &lt;length&gt;
+        &lt;!--required, xs:integer, length of the former vehicle, unit: decimeter--&gt;
+      &lt;/length&gt;
+      &lt;vehicleLogoRecog&gt;
+        &lt;!--required, xs:integer, vehicle parent brand--&gt;
+      &lt;/vehicleLogoRecog&gt;
+      &lt;vehileSubLogoRecog&gt;
+        &lt;!--optional, xs:integer, vehicle sub-brand--&gt;
+      &lt;/vehileSubLogoRecog&gt;
+      &lt;vehileModel&gt;
+        &lt;!--optional, xs:integer, time to market of the vehicle sub-brand--&gt;
+      &lt;/vehileModel&gt;
+      &lt;vehicleTypeByWeight&gt;
+        &lt;!--optional, xs:integer, 1-class one vehicle (buses with seven or less seats, trucks with capacity of 2 tons or less), 2-class two vehicle (buses with 8 to 19 seats, trucks with capacity of 2 to 5 (included) tons), 3-class three vehicle (buses with 20 to 39 seats, trucks with capacity of 5 to 10 (included) tons), 4-class four vehicle (buses with 40 or more seats, trucks with capacity of 10 to 15 (included) tons), 5-class five vehicle (trucks with capacity of more than 15 tons), 6-class six vehicle (trucks with capacity of more than 15 tons)--&gt;
+      &lt;/vehicleTypeByWeight&gt;
+      &lt;CarWindowFeature&gt;&lt;!--optional, xs:object, window feature, which is configured by the node &lt;<span class="keyword parmname">CarWindowFeature</span>&gt; in the message of /ISAPI/ITC/carFeatureParam--&gt;
+        &lt;tempPlate&gt;&lt;!--optional, xs:string, whether there is a temporary license plate: unknown, yes, no--&gt;unknown&lt;/tempPlate&gt;
+        &lt;passCard&gt;&lt;!--optional, xs:string, whether there is a vehicle pass: unknown, yes, no--&gt;unknown&lt;/passCard&gt;
+        &lt;carCard&gt;&lt;!--optional, xs:string, whether there is a card (business card, leaflet, etc.)--&gt;unknown&lt;/carCard&gt;
+      &lt;/CarWindowFeature&gt;
+      &lt;CarBodyFeature&gt;&lt;!--optional, xs:object, vehicle body attribute, which is configured by the node &lt;<span class="keyword parmname">CarBodyFeature</span>&gt; in the message of /ISAPI/ITC/carFeatureParam--&gt;
+        &lt;sparetire&gt;&lt;!--optional, xs:string, whether there is a spare tire: unknown, yes, no--&gt;unknown&lt;/sparetire&gt;
+        &lt;rack&gt;&lt;!--optional, xs:string, whether there is a roof rack: unknown, yes, no--&gt;unknown&lt;/rack&gt;
+        &lt;sunRoof&gt;&lt;!--optional, xs:string, whether there is a sunroof: unknown, yes, no--&gt;unknown&lt;/sunRoof&gt;
+        &lt;words&gt;&lt;!--optional, xs:string, whether there are characters painted on the vehicle: unknown, yes, no--&gt;unknown&lt;/words&gt;
+        &lt;slagTruckCoverPlate&gt;&lt;!--optional, xs:string, whether there is a cover on the dump truck: unknown, yes, no--&gt;unknown&lt;/slagTruckCoverPlate&gt;
+      &lt;/CarBodyFeature&gt;
+      &lt;vehicleUseType&gt;&lt;!--optional, xs:string, vehicle type: taxi, ambulance, bus, schoolBus, coach, unknown. The vehicle type can be configured by the node &lt;<span class="keyword parmname">vehicleUseEnable</span>&gt; in the message of /ISAPI/ITC/carFeatureParam--&gt;taxi&lt;/vehicleUseType&gt;
+    &lt;/vehicleInfo&gt;
+    &lt;EntranceInfo&gt;&lt;!--optional, xs:object, entrance and exit information--&gt;
+      &lt;parkingID&gt;
+        &lt;!--optional, xs:string, parking space No.--&gt;
+      &lt;/parkingID&gt;
+      &lt;gateID&gt;
+        &lt;!--optional, xs:string, entrance and exit No.--&gt;
+      &lt;/gateID&gt;
+      &lt;direction&gt;
+        &lt;!--optional, xs:string, entering and exiting direction--&gt;
+      &lt;/direction&gt;
+      &lt;cardNo&gt;
+        &lt;!--optional, xs:string, card No.--&gt;
+      &lt;/cardNo&gt;
+      &lt;parkType&gt;
+        &lt;!--optional, xs:string, parking type: "permanent", "temporary"--&gt;
+      &lt;/parkType&gt;
+    &lt;/EntranceInfo&gt;
+    &lt;pictureInfoList&gt;&lt;!--required, xs:object, picture list. Up to 8 pictures can be supported--&gt;
+      &lt;pictureInfo&gt;&lt;!--required, xs:object, picture information--&gt;
+        &lt;fileName&gt;
+          &lt;!--required, xs:string, picture name, which must correspond to the picture name transmitted with the alarm message--&gt;
+        &lt;/fileName&gt;
+        &lt;type&gt;
+          &lt;!--required, xs:string, picture type: "detectionPicture, licensePlatePicture, pilotPicture, copilotPicture, compositePicture, plateBinaryPicture, nonMotorPicture, pedestrianDetectionPicture, pedestrianPicture"--&gt;
+        &lt;/type&gt;
+        &lt;dataType&gt;
+          &lt;!--required, xs:integer, data type: 0-upload data, 1-upload URL--&gt;
+        &lt;/dataType&gt;
+        &lt;picRecogMode&gt;
+          &lt;!--optional, xs:integer, 0-front license plate recognition, 1-rear license plate recognition--&gt;
+        &lt;/picRecogMode&gt;
+        &lt;redLightTime&gt;
+          &lt;!--optional, xs:integer, red light time elapsed, unit: second--&gt;
+        &lt;/redLightTime&gt;
+        &lt;vehicleHead&gt;
+          &lt;!--optional, xs:integer, "unknown", "forward"-front license plate recognition, "back"-rear license plate recognition--&gt;
+        &lt;/vehicleHead&gt;
+        &lt;absTime&gt;
+          &lt;!--optional, xs:time, absolute time, format: yyyyMMddHHmmssxxx, e.g.: 20090810235959999, the last three number is time in millisecond--&gt;
+        &lt;/absTime&gt;
+        &lt;plateRect&gt;
+          &lt;!--dependent, the normalized value is the current image size in percentage multiplying 1000 and it is accurate to three decimal places. This node is valid only when &lt;<span class="keyword parmname">type</span>&gt; is "detectionPicture"--&gt;
+          &lt;X&gt;
+            &lt;!--required, xs:integer, X-coordinate of the upper-left corner of the boundary frame--&gt;
+          &lt;/X&gt;
+          &lt;Y&gt;
+            &lt;!--required, xs:integer, Y-coordinate of the upper-left corner of the boundary frame--&gt;
+          &lt;/Y&gt;
+          &lt;width&gt;
+            &lt;!--required, xs:integer, width of the boundary frame--&gt;
+          &lt;/width&gt;
+          &lt;height&gt;
+            &lt;!--required, xs:integer, height of the boundary frame--&gt;
+          &lt;/height&gt;
+        &lt;/plateRect&gt;
+        &lt;vehicelRect&gt;
+          &lt;!--dependent, the normalized value is the current image size in percentage multiplying 1000. This node is valid only when &lt;<span class="keyword parmname">type</span>&gt; is "detectionPicture"--&gt;
+          &lt;X&gt;&lt;!--required, xs:integer, X-coordinate of the upper-left point of the boundary frame--&gt;
+          &lt;/X&gt;
+          &lt;Y&gt;&lt;!--required, xs:integer, Y-coordinate of the upper-left point of the boundary frame--&gt;
+          &lt;/Y&gt;
+          &lt;width&gt;
+            &lt;!--required, xs:integer, width of the boundary frame--&gt;
+          &lt;/width&gt;
+          &lt;height&gt;
+            &lt;!--required, xs:integer, height of the boundary frame--&gt;
+          &lt;/height&gt;
+        &lt;/vehicelRect&gt;
+        &lt;pictureURL&gt;
+          &lt;!--dependent, xs:string, picture URL, which is valid only when &lt;<span class="keyword parmname">dataType</span>&gt; is "URL"--&gt;
+        &lt;/pictureURL&gt;
+        &lt;pId&gt;&lt;!--optional, xs:string, the maximum string size is 32 bytes. Recommended generation rule: device serial number+time since the device started+random number--&gt;null&lt;/pId&gt;
+      &lt;/pictureInfo&gt;
+    &lt;/pictureInfoList&gt;
+    &lt;hasMoreData&gt;
+      &lt;!--optional, xs:boolean, whether there is more data. This node is used to report the license plate information first, and then report XML message with picture data; the XM message with picture data and license plate information are linked by UUID--&gt;
+    &lt;/hasMoreData&gt;
+    &lt;listType&gt;&lt;!--optional, xs:string, list type: white (allowlist), black (blocklist), temporary (temporary list)--&gt;white&lt;/listType&gt;
+    &lt;originalLicensePlate&gt;
+      &lt;!--optional, xs:string, original license plate number, When the license plate number is a minor language, return the original license plate number--&gt;
+    &lt;/originalLicensePlate&gt;  
+    &lt;CRIndex&gt;
+      &lt;!--optional, xs:integer, country/region index. For details, refer to Country/Region Code--&gt;
+    &lt;/CRIndex&gt;
+    &lt;VehicelGPSInfo&gt;&lt;!--optional, GPS information of the vehicle--&gt;
+      &lt;longitudeType&gt;&lt;!--required, xs:string, longitude, "E,W"--&gt;&lt;/longitudeType&gt;
+      &lt;latitudeType&gt;&lt;!--required, xs:string, latitude, "S,N"--&gt;&lt;/latitudeType&gt;
+      &lt;Longitude&gt;&lt;!--required, longitude information--&gt;
+        &lt;degree&gt;&lt;!--required, xs:integer--&gt;&lt;/degree&gt;
+	&lt;minute&gt;&lt;!--required, xs:integer--&gt;&lt;/minute&gt;
+	&lt;sec&gt;&lt;!--required, xs:float, accurate to 6 decimal places--&gt;&lt;/sec&gt;
+      &lt;/Longitude&gt;
+      &lt;Latitude&gt;&lt;!--required, latitude information--&gt;
+	&lt;degree&gt;&lt;!--required, xs:integer--&gt;&lt;/degree&gt;
+	&lt;minute&gt;&lt;!--required, xs:integer,--&gt;&lt;/minute&gt;
+	&lt;sec&gt;&lt;!--required, xs:float, accurate to 6 decimal places--&gt;&lt;/sec&gt;
+      &lt;/Latitude&gt;
+    &lt;/VehicelGPSInfo&gt;
+    &lt;vehiclePositionControl&gt;&lt;!--optional, xs:string, arming type: "vehicleMonitor"-intelligent arming of vehicle (PUT /ISAPI/Traffic/channels/&lt;ID&gt;/vehicleMonitor/&lt;taskID&gt;/startTask), "manualVehicleMonitor"-manual arming of vehicle (PUT /ISAPI/Traffic/channels/&lt;ID&gt;/manualVehicleMonitor), "dailyVehicleMonitor"-daily arming of vehicle (you can check whether this arming type is supported via the node <span class="keyword parmname">isSupportDailyVehicleMonitor</span> in the capability message returned by /ISAPI/Traffic/channels/&lt;ID&gt;/vehicleDetect/capabilities; when daily arming of vehicle is enabled, both alarm of ANPR and intelligent arming of vehicle will be uploaded; if this node is not returned, it is normal vehicle detection--&gt;&lt;/vehiclePositionControl&gt;
+    &lt;vehicleMonitorTaskID&gt;&lt;!--optional, xs:string, task ID of intelligent arming of vehicle, the maximum size is 64 bytes, this node is returned when the value of <span class="keyword parmname">vehiclePositionControl</span> is "vehicleMonitor"--&gt;&lt;/vehicleMonitorTaskID&gt;
+    &lt;vehicleListName&gt;&lt;!--optional, xs:string, name of the list that the vehicle belongs to, the maximum size is 128 bytes--&gt;&lt;/vehicleListName&gt;  
+    &lt;vehicleThermometryEnabled&gt;&lt;!--optional, xs:boolean, whether to enable vehicle temperature measurement--&gt;true&lt;/vehicleThermometryEnabled&gt;
+    &lt;currTemperature&gt;&lt;!--optional, xs:float, temperature--&gt;36.5&lt;/currTemperature&gt;
+    &lt;thermometryUnit&gt;&lt;!--optional, xs:string, temperature unit: celsius, fahrenheit, kelvin--&gt;celsius&lt;/thermometryUnit&gt;
+    &lt;plateCategory&gt;&lt;!--optional, xs:string, additional license plate information, the maximum string size is 8 bytes. This node is only used for license plates of the Middle East--&gt;test&lt;/plateCategory&gt;
+    &lt;plateSize&gt;&lt;!--optional, xs:int, license plate size: 0 (unknown), 1 (long), 2 (short, which is used for license plates of the Middle East)--&gt;1&lt;/plateSize&gt;
+  &lt;/ANPR&gt;
+  &lt;UUID&gt;
+    &lt;!--optional, xs:string, common ID, which is used to link the same capture across multiple servers--&gt;
+  &lt;/UUID&gt;
+  &lt;picNum&gt;
+    &lt;!--optional, xs:integer, number of pictures--&gt;
+  &lt;/picNum&gt;
+  &lt;monitoringSiteID&gt;
+    &lt;!--optional, xs:string, camera No.--&gt;
+  &lt;/monitoringSiteID&gt;
+  &lt;ePlateUUID&gt;
+    &lt;!--optional, xs:string, electronic license plate ID. If this node is configured with a value, it indicates that an electronic license plate is linked--&gt;
+  &lt;/ePlateUUID&gt;
+  &lt;isDataRetransmission&gt;&lt;!--optional, xs:boolean, data retransmission mark--&gt;&lt;/isDataRetransmission&gt;
+  &lt;SceneInfo&gt;&lt;!--optional, scene information--&gt;
+    &lt;scenesID&gt;&lt;!--optional, xs:string, scene ID, value range: [1,16]--&gt;&lt;/scenesID&gt;
+    &lt;sceneName&gt;&lt;!--optional, xs:string, scene name, the maximum size is 32 bytes--&gt;&lt;/sceneName&gt;
+    &lt;PTZPos&gt;&lt;!--optional, PTZ information--&gt;
+      &lt;elevation&gt;&lt;!--optional, xs:integer, value range: [-900,2700]--&gt;&lt;/elevation&gt;
+      &lt;azimuth&gt;&lt;!--optional, xs:integer, value range: [0,3600]--&gt;&lt;/azimuth&gt;
+      &lt;absoluteZoom&gt;&lt;!--optional, xs:integer, value range: [0,1000]--&gt;&lt;/absoluteZoom&gt;
+    &lt;/PTZPos&gt;
+  &lt;/SceneInfo&gt;
+  &lt;monitorDescription&gt;&lt;!--optional, xs:string, camera information--&gt;&lt;/monitorDescription&gt;
+  &lt;DeviceGPSInfo&gt;
+    &lt;!--optional, xs:object, GPS location information of the device--&gt;
+    &lt;longitudeType&gt;
+      &lt;!--required, xs:string, longitude type: E, W--&gt;E
+    &lt;/longitudeType&gt;
+    &lt;latitudeType&gt;
+      &lt;!--required, xs:string, latitude type: S, N--&gt;S
+    &lt;/latitudeType&gt;
+    &lt;Longitude&gt;
+      &lt;!--required, object, longitude--&gt;
+      &lt;degree&gt;
+        &lt;!--required, int, degree--&gt;60
+      &lt;/degree&gt;
+      &lt;minute&gt;
+        &lt;!--required, int, minute, value range: [0,59]--&gt;59
+      &lt;/minute&gt;
+      &lt;sec&gt;
+        &lt;!--required, float, second, value range: [0,59.999999]--&gt;59.000000
+      &lt;/sec&gt;
+    &lt;/Longitude&gt;
+    &lt;Latitude&gt;
+      &lt;!--required, object, latitude--&gt;
+      &lt;degree&gt;
+        &lt;!--required, int, degree--&gt;60
+      &lt;/degree&gt;
+      &lt;minute&gt;
+        &lt;!--required, int, minute, value range: [0,59]--&gt;59
+      &lt;/minute&gt;
+      &lt;sec&gt;
+        &lt;!--required, float, second, value range: [0,59.999999], the value is accurate to six decimal places--&gt;59.000000
+      &lt;/sec&gt;
+    &lt;/Latitude&gt;
+  &lt;/DeviceGPSInfo&gt;
+  &lt;pilotStandardSafebelt&gt;
+    &lt;!--optional, enum, whether the driver is buckled well: unknown, yes, no--&gt;yes
+  &lt;/pilotStandardSafebelt&gt;
+  &lt;vicepilotStandardSafebelt&gt;
+    &lt;!--optional, enum, whether the front passenger is buckled well: unknown, yes, no--&gt;yes
+  &lt;/vicepilotStandardSafebelt&gt;
+  &lt;trafficLightSnap&gt;
+    &lt;!--optional, enum, whether the picture is captured at the traffic light: yes, no--&gt;yes
+  &lt;/trafficLightSnap&gt;
+  &lt;sequence&gt;
+    &lt;!--optional, int, vehicle capture number by the burst triggered by the network, value range: [1,4294967295]. The burst control command will be applied after triggered by the network. Related URI: /ISAPI/Traffic/startRecognition. Related API of Device Network SDK: NET_DVR_ContinuousShoot--&gt;0
+  &lt;/sequence&gt;
+  &lt;relaLaneDirectionType&gt;
+    &lt;!--optional, int, linked lane direction: 0 (other), 1 (from east to west), 2 (from west to east), 3 (from south to north), 4 (from north to south) ,5 (from southeast to northwest), 6 (from northwest to southeast), 7 (from northeast to southwest), 8 (from southwest to northeast)--&gt;1
+  &lt;/relaLaneDirectionType&gt;
+  &lt;carDirectionType&gt;
+    &lt;!--optional, int, vehicle moving direction on the lane: 0 (downward), 1 (upward)--&gt;1
+  &lt;/carDirectionType&gt;
+  &lt;targetID&gt;
+    &lt;!--optional, string, vehicle target ID, value range:[1,64]. The device should ensure that it is unique. It corresponds to <span class="keyword parmname">dwMatchNo</span> in the Device Network SDK--&gt;test
+  &lt;/targetID&gt;
+  &lt;isSecondCamera&gt;
+    &lt;!--optional, bool, whether the picture is captured by the second camera--&gt;false
+  &lt;/isSecondCamera&gt;
+  &lt;dataAnalysisType&gt;
+    &lt;!--optional, int, data analysis type: 0 (data not analyzed), 1 (data already analyzed)--&gt;1
+  &lt;/dataAnalysisType&gt;
+  &lt;RecordInfo&gt;
+    &lt;!--optional, object, vehicle video information--&gt;
+    &lt;fileName&gt;
+      &lt;!--required, string, video file name: record.mp4 (vehicle video). When the video is transmitted in binary format, the value of this node must be the same as that of Content-ID--&gt;record.mp4
+    &lt;/fileName&gt;
+    &lt;dataType&gt;
+      &lt;!--required, int, data type: 0 (binary data), 1 (URL)--&gt;0
+    &lt;/dataType&gt;
+    &lt;URL&gt;
+      &lt;!--optional, string, URL. This node is valid when the value of &lt;<span class="keyword parmname">dataType</span>&gt; is URL--&gt;null
+    &lt;/URL&gt;
+  &lt;/RecordInfo&gt;
+  &lt;VehicleWeightInfo&gt;
+    &lt;!--optional, object, vehicle weight information--&gt;
+    &lt;isOverWeight&gt;
+      &lt;!--optional, bool, whether the vehicle is overweight--&gt;false
+    &lt;/isOverWeight&gt;
+    &lt;axleNum&gt;
+      &lt;!--optional, int, number of axles, value range:[1,10]--&gt;4
+    &lt;/axleNum&gt;
+    &lt;overWeight&gt;
+      &lt;!--optional, float, weight over the limit, value range: [0.000,100.000], unit: ton. The value is accurate to three decimal places--&gt;4.502
+    &lt;/overWeight&gt;
+    &lt;weight&gt;
+      &lt;!--optional, float, vehicle weight, value range: [0.000,100.000], unit: ton. The value is accurate to three decimal places--&gt;4.502
+    &lt;/weight&gt;
+    &lt;limitWeight&gt;
+      &lt;!--optional, float, weight limit, value range: [0.000,100.000], unit: ton. The value is accurate to three decimal places--&gt;4.502
+    &lt;/limitWeight&gt;
+    &lt;axleLen&gt;
+      &lt;!--optional, float, wheelbase, value range:[0.00,100.00], unit: ton. The value is accurate to two decimal places--&gt;4.502
+    &lt;/axleLen&gt;
+    &lt;devDescInfo&gt;
+      &lt;!--optional, string, device description, the maximum string size is 64 bytes--&gt;null
+    &lt;/devDescInfo&gt;
+    &lt;AxleInfoList&gt;
+      &lt;!--optional, object, list of the axle information. The number of elements in the list is the same as the value of &lt;<span class="keyword parmname">axleNum</span>&gt;--&gt;
+      &lt;AxleInfo&gt;
+        &lt;!--optional, object, information of an axle--&gt;
+        &lt;axleWeight&gt;
+          &lt;!--optional, float, axle weight, value range:[0.00,10000.00], unit: kg--&gt;100.00
+        &lt;/axleWeight&gt;
+        &lt;axleDistance&gt;
+          &lt;!--optional, int, axle distance, value range:[0,100000], unit: mm. It is the distance between the current axle and the next axle--&gt;30000
+        &lt;/axleDistance&gt;
+      &lt;/AxleInfo&gt;
+    &lt;/AxleInfoList&gt;
+    &lt;length&gt;
+      &lt;!--optional, int, vehicle length, value range:[1,1000000], unit: cm--&gt;4000
+    &lt;/length&gt;
+    &lt;width&gt;
+      &lt;!--optional, int, vehicle width, value range:[1,1000000], unit: cm--&gt;4000
+    &lt;/width&gt;
+    &lt;height&gt;
+      &lt;!--optional, int, vehicle height, value range:[1,1000000], unit: cm--&gt;4000
+    &lt;/height&gt;
+    &lt;tiresNum&gt;
+      &lt;!--optional, int, number of tires, value range:[1,20]--&gt;4
+    &lt;/tiresNum&gt;
+    &lt;approvedPassengers&gt;
+      &lt;!--optional, int, maximum number of passengers allowed, value range:[1,100]--&gt;7
+    &lt;/approvedPassengers&gt;
+  &lt;/VehicleWeightInfo&gt;
+  &lt;isNotSlowZebraCrossing&gt;
+    &lt;!--optional, bool, whether the vehicle did not slow down at zebra crossing--&gt;false
+  &lt;/isNotSlowZebraCrossing&gt;
+  &lt;isTurnRightStop&gt;
+    &lt;!--optional, bool, whether the vehicle did not stop before turning right--&gt;false
+  &lt;/isTurnRightStop&gt;
+  &lt;PlateInfoList&gt;
+    &lt;!--optional, object, license plate information (only used for Hong Kong/Macau license plates)--&gt;
+    &lt;PlateInfo&gt;
+      &lt;!--optional, object, information of a license plate--&gt;
+      &lt;plateRect&gt;
+        &lt;!--optional, object, coordinate of the license plate area. This node is valid when the value of &lt;<span class="keyword parmname">type</span>&gt; is detectionPicture. The value is normalized and equal to the size in percentage of the current image multiplying 1000. The origin is the upper-left corner of the screen--&gt;
+        &lt;X&gt;
+          &lt;!--required, int, X-coordinate of the upper-left corner of the boundary frame, value range: [0,1000]--&gt;1000
+        &lt;/X&gt;
+        &lt;Y&gt;
+          &lt;!--required, int, Y-coordinate of the upper-left corner of the boundary frame, value range: [0,1000]--&gt;1000
+        &lt;/Y&gt;
+        &lt;width&gt;
+          &lt;!--required, int, width of the boundary frame, value range:[0,1000]--&gt;1000
+        &lt;/width&gt;
+        &lt;height&gt;
+          &lt;!--required, int, height of the boundary frame, value range:[0,1000]--&gt;1000
+        &lt;/height&gt;
+      &lt;/plateRect&gt;
+      &lt;plateColor&gt;
+        &lt;!--required, enum, license plate color: black, blue, golden, orange, red, yellow, white, unknow, other, newEnergyYellowGreen (new energy green and yellow), civilAviationBlack (civil aviation black), civilAviationGreen (civil aviation green), green, mixedColor (mixed color), newEnergyGreen (new energy green)--&gt;black
+      &lt;/plateColor&gt;
+      &lt;licensePlate&gt;
+        &lt;!--required, string, license plate number: noPlate (vehicle without license plate), unknown (no license plate recognized), XXXXXX (recognized license plate number)--&gt;A283KY77
+      &lt;/licensePlate&gt;
+      &lt;confidenceLevel&gt;
+        &lt;!--required, int, confidence level, value range:[0,100]--&gt;50
+      &lt;/confidenceLevel&gt;
+    &lt;/PlateInfo&gt;
+  &lt;/PlateInfoList&gt;
+  &lt;deviceUUID&gt;
+    &lt;!--optional, string, device number, the maximum string size is 32 bytes. It is the device's serial number by default and can be edited by the node &lt;<span class="keyword parmname">deviceID</span>&gt; in the message of /ISAPI/System/deviceInfo--&gt;12345
+  &lt;/deviceUUID&gt;
+&lt;/EventNotificationAlert&gt;</pre>
+
+        </div>
+
+    <div class="section" id="GUID-328FC5AD-38EA-4409-9E75-996279BF2A46__GUID-697DAF9E-8AB5-48D8-BAC3-87090FBE32DE"><h2 class="title sectiontitle">See Also</h2>
+      
+      <p class="p"><a class="xref" href="GUID-848823D8-FBC3-4EB7-90C1-A03587D027A6.html#GUID-848823D8-FBC3-4EB7-90C1-A03587D027A6" title="Here is the code list of the regions that are supported by the algorithm library for license plate recognition.">Region Code</a></p>
+
+      <p class="p"><a class="xref" href="GUID-75F741E6-C2DD-45CF-A51C-BE9F05650E92.html#GUID-75F741E6-C2DD-45CF-A51C-BE9F05650E92" title="Here is the code list of the countries and regions that are supported by the algorithm library for license plate recognition.">Country/Region Code</a></p>
+
+    </div>
+
+</div>
+
+
+</div>
+							
+							
+							
+						</div>
+						<nav role="navigation" class="col-lg-4 col-md-4 col-sm-4 col-xs-12 navbar" id="wh_side_toc" style="display:none">
+							<div class=" wh_side_toc "><ul class="hidden-print"><li><span class="topicref"><a href="GUID-7B43AD5E-EC45-47B2-89A3-A8371A5A3A93.html">Request and Response Messages</a></span><ul class="nav nav-list"><li><span class="topicref"><a href="GUID-1D7CA810-E507-4AF9-92A0-BCB318384BE1.html">JSON_Filtration</a></span></li><li><span class="topicref"><a href="GUID-4D7E632E-13C5-4AFE-9BFB-1E020B5E449F.html">JSON_ResponseStatus</a></span></li><li><span class="topicref"><a href="GUID-D119F79C-3A62-4EFC-8483-0CBCC2B82284.html">XML_Desc_ITDeviceAbility</a></span></li><li class="active"><span class="topicref">XML_EventNotificationAlert_ANPR</span></li><li><span class="topicref"><a href="GUID-1E12E922-06E7-4D59-94F8-1455B970BAAE.html">XML_EventTriggerCapType</a></span></li><li><span class="topicref"><a href="GUID-DC6B9540-35EE-4529-812C-EADCA8E6B11E.html">XML_EventTriggersCap</a></span></li><li><span class="topicref"><a href="GUID-5D8D984F-988F-4F96-9CCB-6823E1D21E0E.html">XML_ITCCap</a></span></li><li><span class="topicref"><a href="GUID-E72EEFB8-5041-4C76-9DE9-49422BC1D6B4.html">XML_ITDeviceAbility</a></span></li><li><span class="topicref"><a href="GUID-FA2DAEAD-111C-47A1-8024-8A1EAD86F81A.html">XML_LPListAuditSearchDescription</a></span></li><li><span class="topicref"><a href="GUID-4D73E030-47C1-4910-920A-7CB154031085.html">XML_LPListAuditSearchResult</a></span></li><li><span class="topicref"><a href="GUID-7568B3DA-6D04-4AD5-A8FD-97A71F4AB8E5.html">XML_ResponseStatus</a></span></li><li><span class="topicref"><a href="GUID-CADF8BF5-F6E5-465D-9FCF-A7CE96F60D69.html">XML_SubscribeEvent</a></span></li><li><span class="topicref"><a href="GUID-8649E92A-4698-45EC-BFB2-B163D2706EB6.html">XML_TrafficChannelCap</a></span></li></ul></li></ul></div>
+						</nav>
+					</div>
+				</div>
+			</div>
+		</div> 
+		<!-- Latest compiled and minified JavaScript -->
+		<script type="text/javascript" src="daksys-webhelp/resources/bootstrap/js/bootstrap.min.js"></script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/hik_topic.js"></script>
+		<!-- <script type="text/javascript" src="${daksys-webhelp-template-dir}/resources/js/wt_default.js?buildId=${daksys-webhelp-build-number}" /> -->
+		<!-- Expand/collapse support -->
+		<script type="text/javascript" src="daksys-webhelp/template/resources/js/wt_expand.js?buildId=2017042020"></script>
+		
+		
+	</body>
+</html>

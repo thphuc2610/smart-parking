@@ -1,0 +1,381 @@
+
+<!DOCTYPE html
+  PUBLIC "" "about:legacy-compat">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:whc="http://www.daksys.com/webhelp/components" xml:lang="en-us" lang="en-us">
+	<head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />        
+      <meta name="copyright" content="(C) Copyright 2005" /><meta name="DC.rights.owner" content="(C) Copyright 2005" /><meta name="DC.Type" content="task" /><meta name="DC.Title" content="Configure Blocklist and Allowlist ANPR Alarm" /><meta name="abstract" content="After capturing the vehicle picture, you can control the entry of vehicles according to the ANPR results after configuring the alarm of license plate in blocklist or allowlist. The vehicles in blocklist are not allowed to enter, while the vehicles in the allowlist are allowed to enter." /><meta name="description" content="After capturing the vehicle picture, you can control the entry of vehicles according to the ANPR results after configuring the alarm of license plate in blocklist or allowlist. The vehicles in blocklist are not allowed to enter, while the vehicles in the allowlist are allowed to enter." /><meta name="DC.Format" content="XHTML" /><meta name="DC.Identifier" content="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD" /><meta name="DC.Language" content="en-US" /><title>Configure Blocklist and Allowlist ANPR Alarm</title><!--  Generated with dksgen version 19.0, build number 2017042020.  --><meta http-equiv="X-UA-Compatible" content="IE=edge,Chrome=1" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta http-equiv="X-UA-Compatible" content="IE=edge,Chrome=1" /><meta name="wh-path2root" content="index.html" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/resources/css/commonltr.css?buildId=2017042020" />
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/resources/css/webhelp_responsive_topic.css?buildId=2017042020" />
+		<!-- Latest compiled and minified Bootstrap CSS -->
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/resources/bootstrap/css/bootstrap.min.css" />
+		<!-- Bootstrap Optional theme -->
+		<link rel="stylesheet" href="daksys-webhelp/resources/bootstrap/css/bootstrap-theme.min.css" />
+		<link rel="stylesheet" href="daksys-webhelp/resources/js/jquery-ui.min.css" />
+		<!-- Changes and comments, as side-notes  -->
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/resources/css/p-side-notes.css?buildId=2017042020" />
+		<!-- Template default styles  -->
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/template/resources/css/wt_default.css?buildId=2017042020" />
+		<!-- Expand-collapse support styles  -->
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/template/resources/css/wt_expand.css?buildId=2017042020" />
+		<script type="text/javascript" src="daksys-webhelp/resources/js/jquery-3.1.1.min.js">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/localization/strings.js?buildId=2017042020">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/localization.js?buildId=2017042020">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/parseuri.js?buildId=2017042020">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/jquery.cookie.js">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/jquery-ui.min.js">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/jquery.highlight-3.js">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/browserDetect.js">
+			<!---->
+		</script>
+		<!-- BnStart No37 -->
+		<script type="text/javascript" src="daksys-webhelp/resources/js/image-resize.js">
+			<!---->
+		</script>
+		<!-- BnStart No37 -->
+		<!-- Skin resources -->
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/template/variants/tiles/custom/skin.css?buildId=2017042020" /><link rel="stylesheet" type="text/css" href="daksys-webhelp/template/variants/tiles/custom/watermark.css?buildId=2017042020" />
+		<!-- EXM-36950 - Expand the args.hdf parameter here -->
+		
+		<!-- EXM-36950 - webhelp.fragment.head :topic -->
+		
+	</head>
+	<body class="wh_topic_page frmBody" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD" onload="topicOnload()">
+		<!-- get_lang -->
+		<div id="lang" style="display:none">en-US</div><div id="mapoutputclass" style="display:none"></div>
+		<input hidden="hidden" id="UDCode" value="" /><input hidden="hidden" id="UDTrademark" value="" /><input hidden="hidden" id="Trademark" value="" />
+		<div class="content_area" id="content_area">
+			<div id="container_body" class="container">
+				<div id="container_body_right">
+					<div class="row">
+						<div id="contentArea">
+							<div class=" wh_topic_content body ">
+    <h1 class="title topictitle1">Configure Blocklist and Allowlist ANPR
+        Alarm</h1>
+
+
+<div class="body taskbody"><p class="shortdesc">After capturing the vehicle picture, you can control the entry of vehicles
+        according to the ANPR results after configuring the alarm of license plate in blocklist or
+        allowlist. The vehicles in blocklist are not allowed to enter, while the vehicles in the
+        allowlist are allowed to enter.</p>
+
+        <div class="section prereq p" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-980949A7-1B00-499B-A066-65950066F113">
+            <ul class="ul" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__UL_Y22_KZY_WFB">
+                <li class="li" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-D88A8009-378B-47A2-A72D-10BB68B4183D">
+                    <p class="p">Make sure you have called <a class="xref" href="GUID-418DA3BC-68AB-4C21-98B7-366E1228C5F4.html#GUID-418DA3BC-68AB-4C21-98B7-366E1228C5F4" title="Initialize the programming environment before calling other APIs.">NET_DVR_Init</a> to initialize the integration environment.</p>
+
+                </li>
+
+                <li class="li" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-E8FB4923-2B13-43E8-9745-BB17EACDF83A">
+                    <p class="p">Make sure you have called <a class="xref" href="GUID-A2BD64FA-1CD2-49BF-91AC-C0C818B540B7.html#GUID-A2BD64FA-1CD2-49BF-91AC-C0C818B540B7" title="Log in to the device (supports asynchronous login).">NET_DVR_Login_V40</a> to log in to the device.</p>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+<p class="li stepsection" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-7989063E-E51E-42B5-A688-3CC286AFC93F">
+                <div class="fig fignone" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__FIG_W1K_LRT_53B">
+                    
+                    <img class="image" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__IMAGE_X1K_LRT_53B" src="GUID-867D0867-24BE-470A-9CE5-7A657CAC1871-high.png" height="2362" />
+                <span class="figcap">Figure 1 Programming Flow of
+                        Configuring Blocklist and Allowlist ANPR Alarm</span></div>
+
+            </p><ol class="ol steps" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-8F7473E3-E2FA-46B8-9A79-97FE3EA82F26"><li class="li step stepexpand" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-11B8C612-C365-40CA-B318-4D65B2AF9058"><strong>Optional: </strong>
+                <span class="ph cmd">Get intelligent traffic capability to check if the following functions are
+                    supported.</span>
+                <ul class="ul choices" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__CHOICES_XFL_4QT_53B">
+                    <li class="li choice" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-E280A3A6-C5A7-4704-B9A0-D790F6056113">
+                        <p class="p">Call <a class="xref" href="GUID-7A991358-F099-466C-A416-054DFA03D6CD.html#GUID-7A991358-F099-466C-A416-054DFA03D6CD" title="Get the device capabilities.">NET_DVR_GetDeviceAbility</a>, set the capability type (<span class="keyword parmname">dwAbilityType</span>) to "DEVICE_ABILITY_INFO" (0x011), and set
+                            the input parameter pointer (<span class="keyword parmname">pInbuf</span>) to
+                            the message <a class="xref" href="GUID-D119F79C-3A62-4EFC-8483-0CBCC2B82284.html#GUID-D119F79C-3A62-4EFC-8483-0CBCC2B82284" title="Input description message for getting intelligent traffic capability.">XML_Desc_ITDeviceAbility</a>.</p>
+
+                        <p class="p">The intelligent traffic capability is returned in the message
+                            of <a class="xref" href="GUID-E72EEFB8-5041-4C76-9DE9-49422BC1D6B4.html#GUID-E72EEFB8-5041-4C76-9DE9-49422BC1D6B4" title="ITDeviceAbility message in XML format.">XML_ITDeviceAbility</a>, and the related node is &lt;<span class="keyword parmname">ITCAbility</span>&gt;.</p>
+
+                    </li>
+
+                    <li class="li choice" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-F5087081-91B7-48BB-A407-F43A0F074D2E">
+                        <p class="p">Call <a class="xref" href="GUID-F69832FC-C943-4FCC-AA82-C64C0D25C494.html#GUID-F69832FC-C943-4FCC-AA82-C64C0D25C494" title="Transmit request URL with XML or JSON format to implement some typical functions.">NET_DVR_STDXMLConfig</a> to pass through the request URL: <span class="ph synph">GET</span>
+                            <a class="xref" href="GUID-5677D552-FD1B-4FE7-B3C4-37659AA62D0B.html#GUID-5677D552-FD1B-4FE7-B3C4-37659AA62D0B" title="Get intelligent traffic capability.">/ISAPI/ITC/capability</a>.</p>
+
+                        <p class="p">The intelligent traffic capability is returned in the message
+                                <a class="xref" href="GUID-5D8D984F-988F-4F96-9CCB-6823E1D21E0E.html#GUID-5D8D984F-988F-4F96-9CCB-6823E1D21E0E" title="XML message about intelligent traffic capability">XML_ITCCap</a> by <span class="keyword parmname">lpOutBuffer</span> of <span class="keyword parmname">lpOutputParam</span>.</p>
+
+                    </li>
+
+                </ul>
+
+            </li>
+<li class="li step stepexpand" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-0864DE10-6A19-48D0-926E-5DC49B7B6852"><strong>Optional: </strong>
+                <span class="ph cmd">Call <a class="xref" href="GUID-EC027D87-F54A-4147-9F2E-E61E08774F3E.html#GUID-EC027D87-F54A-4147-9F2E-E61E08774F3E" title="Get device configuration information in batch (with sending data).">NET_DVR_GetDeviceConfig</a> with "NET_DVR_GET_TRIGGEREX_CFG" (command No.: 5074) and set the input buffer
+                        (<span class="keyword parmname">lpInBuffer</span>) to the structure <a class="xref" href="GUID-F3422640-C2EF-485D-9C98-2950F61EECD2.html#GUID-F3422640-C2EF-485D-9C98-2950F61EECD2" title="Structure about the configuration conditions of triggering mode.">NET_DVR_TRIGGER_COND</a> for getting the
+                    configured or existing triggering mode of blocklist and allowlist ANPR alarm for
+                    reference.</span>
+                <div class="itemgroup stepresult">
+                    <p class="p">The triggering mode parameters are returned by the output buffer
+                            (<span class="keyword parmname">lpOutBuffer</span>) in the structure of <a class="xref" href="GUID-BCB9CB68-C6F2-4CD1-B014-83205CF0E4AA.html#GUID-BCB9CB68-C6F2-4CD1-B014-83205CF0E4AA" title="Trigger parameter structure.">NET_ITC_TRIGGERCFG</a>.</p>
+
+                </div>
+            </li>
+<li class="li step stepexpand" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-D03D9FB2-F824-4520-B1B4-2692FD56A0B0">
+                <span class="ph cmd">Call <a class="xref" href="GUID-6C9AD066-486F-4070-9D1D-0BC0D25993BF.html#GUID-6C9AD066-486F-4070-9D1D-0BC0D25993BF" title="Set device parameters in batch (sending data is supported).">NET_DVR_SetDeviceConfig</a> with "NET_DVR_SET_TRIGGEREX_CFG" (command No.: 5075), set the input buffer
+                        (<span class="keyword parmname">lpInBuffer</span>) to the structure <a class="xref" href="GUID-F3422640-C2EF-485D-9C98-2950F61EECD2.html#GUID-F3422640-C2EF-485D-9C98-2950F61EECD2" title="Structure about the configuration conditions of triggering mode.">NET_DVR_TRIGGER_COND</a>, and set the input
+                    parameter (<span class="keyword parmname">lpInParamBuffer</span>) to the structure
+                        <a class="xref" href="GUID-BCB9CB68-C6F2-4CD1-B014-83205CF0E4AA.html#GUID-BCB9CB68-C6F2-4CD1-B014-83205CF0E4AA" title="Trigger parameter structure.">NET_ITC_TRIGGERCFG</a> for setting the
+                    triggering mode.</span>
+            </li>
+<li class="li step stepexpand" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-2780CD2C-6D29-4FC3-8AA7-33F0E06117FE"><strong>Optional: </strong>
+                <span class="ph cmd">Configure parameters to display license plate information on alarm
+                    picture.</span>
+                <ol type="a" class="ol substeps" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__SUBSTEPS_NKX_WWD_XFB">
+                    <li class="li substep substepexpand" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-BFFB870D-6EE8-4004-B4D7-F1E4351A8D9C">
+                        <span class="ph cmd">Optional: Call <a class="xref" href="GUID-EC027D87-F54A-4147-9F2E-E61E08774F3E.html#GUID-EC027D87-F54A-4147-9F2E-E61E08774F3E" title="Get device configuration information in batch (with sending data).">NET_DVR_GetDeviceConfig</a> with "NET_ITS_GET_OVERLAP_CFG_V50" (command No.: 5055) and set the
+                            input buffer (<span class="keyword parmname">lpInBuffer</span>) to the
+                            structure <a class="xref" href="GUID-F04C2C50-25A5-415F-BF1C-CDB3AAE33FBB.html#GUID-F04C2C50-25A5-415F-BF1C-CDB3AAE33FBB" title="Structure about the OSD configuration conditions.">NET_ITS_OVERLAPCFG_COND</a> for getting
+                            the configured or existing overlay parameters for reference.</span>
+                        <div class="itemgroup stepresult">
+                            <p class="p">The overlay parameters are returned by the output buffer
+                                    (<span class="keyword parmname">lpOutBuffer</span>) in the structure
+                                of <a class="xref" href="GUID-E90C7F35-D535-4C14-822E-3D3BBF60FBE9.html#GUID-E90C7F35-D535-4C14-822E-3D3BBF60FBE9" title="Extended text overlay parameter structure (V50)">NET_ITS_OVERLAP_CFG_V50</a>.</p>
+
+                        </div>
+                    </li>
+
+                    <li class="li substep substepexpand" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-51FE4D33-3478-4734-A4D8-AF6ACEAE56F3">
+                        <span class="ph cmd">Call <a class="xref" href="GUID-6C9AD066-486F-4070-9D1D-0BC0D25993BF.html#GUID-6C9AD066-486F-4070-9D1D-0BC0D25993BF" title="Set device parameters in batch (sending data is supported).">NET_DVR_SetDeviceConfig</a> with "NET_ITS_SET_OVERLAP_CFG_V50" (command No.: 5056), set the input
+                            buffer (<span class="keyword parmname">lpInBuffer</span>) to the structure
+                                <a class="xref" href="GUID-F04C2C50-25A5-415F-BF1C-CDB3AAE33FBB.html#GUID-F04C2C50-25A5-415F-BF1C-CDB3AAE33FBB" title="Structure about the OSD configuration conditions.">NET_ITS_OVERLAPCFG_COND</a>, and set
+                            the input parameter (<span class="keyword parmname">lpInParamBuffer</span>)
+                            to the structure <a class="xref" href="GUID-E90C7F35-D535-4C14-822E-3D3BBF60FBE9.html#GUID-E90C7F35-D535-4C14-822E-3D3BBF60FBE9" title="Extended text overlay parameter structure (V50)">NET_ITS_OVERLAP_CFG_V50</a> for
+                            setting the parameters to display license plate information on alarm
+                            picture.</span>
+                    </li>
+
+                </ol>
+
+            </li>
+<li class="li step stepexpand" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-FBF18E1D-E9F2-4230-9519-80066DE66AC9">
+                <span class="ph cmd">Call <a class="xref" href="GUID-C1BC563E-07E3-49A5-B247-FD785477479B.html#GUID-C1BC563E-07E3-49A5-B247-FD785477479B" title="Start downloading files">NET_DVR_StartDownload</a> with "NET_SDK_DOWNLOAD_VEHICLE_BLOCKALLOWLIST_FILE" (command No.: 7) to
+                    download the blocklist and allowlist template.</span>
+            </li>
+<li class="li step stepexpand" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-111FCBBF-3513-4FD3-8C47-AACBB072C8E5">
+                <span class="ph cmd">Call <a class="xref" href="GUID-DC40EC84-DFAB-46D0-9534-A376F210D9F8.html#GUID-DC40EC84-DFAB-46D0-9534-A376F210D9F8" title="Upload file.">NET_DVR_UploadFile_V40</a> with "UPLOAD_VEHICLE_BLOCKALLOWLIST_FILE"
+                    (command No.: 13) to import the blocklist and allowlist information filled in
+                    the template.</span>
+            </li>
+<li class="li step stepexpand" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-76CEAAEC-6F36-4159-8D57-777D6FA908B1"><strong>Optional: </strong>
+                <span class="ph cmd">Call <a class="xref" href="GUID-F69832FC-C943-4FCC-AA82-C64C0D25C494.html#GUID-F69832FC-C943-4FCC-AA82-C64C0D25C494" title="Transmit request URL with XML or JSON format to implement some typical functions.">NET_DVR_STDXMLConfig</a> to pass through the request URL:
+                        <span class="ph synph">POST</span>
+                    <a class="xref" href="GUID-21C3260F-187C-4D00-B65C-A2D2BCED3EBB.html#GUID-21C3260F-187C-4D00-B65C-A2D2BCED3EBB" title="Search for license plate list by channel.">/ISAPI/Traffic/channels/&lt;ID&gt;/searchLPListAudit</a> and set <span class="keyword parmname">lpInBuffer</span> of <span class="keyword parmname">lpInputParam</span> to
+                    the message <a class="xref" href="GUID-FA2DAEAD-111C-47A1-8024-8A1EAD86F81A.html#GUID-FA2DAEAD-111C-47A1-8024-8A1EAD86F81A" title="LPListAuditSearchDescription message in XML format">XML_LPListAuditSearchDescription</a> to search for the configured or existing
+                    blocklist or allowlist.</span>
+            </li>
+<li class="li step stepexpand" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-82715885-1F99-424D-B6BB-531AE7D7E240">
+                <span class="ph cmd">Configure arming schedule for blocklist ANPR alarm or allowlist ANPR
+                    alarm.</span>
+                <ul class="ul choices" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__CHOICES_ZKK_ZRT_53B">
+                    <li class="li choice" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-7F93EE06-4566-473C-B74F-C1D4FE846DB9">
+                        <p class="p">Configure arming schedule for blocklist ANPR alarm</p>
+
+                        <ol class="ol" type="a" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__OL_TNQ_BST_53B">
+                            <li class="li" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-05FBBE15-D7E1-4630-9E48-D72A20274247">
+                                <p class="p">Call <a class="xref" href="GUID-70CBC000-1A54-4359-BBD8-7C4013B63D73.html#GUID-70CBC000-1A54-4359-BBD8-7C4013B63D73" title="Get the device configuration information.">NET_DVR_GetSTDConfig</a> with "NET_DVR_GET_VEHICLE_BLOCKLIST_SCHEDULE" (command No:
+                                    6622) to get the configured or existing arming schedule of
+                                    blocklist ANPR alarm for reference.</p>
+
+                                <div class="note note" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-F8C83C04-0CAC-4125-8792-4EF5F5E154B3"><span class="notetitle">Note:</span> 
+                                    <p class="p">The arming schedule parameters (<a class="xref" href="GUID-F970436C-0026-4E60-9A96-D66F33D09C29.html#GUID-F970436C-0026-4E60-9A96-D66F33D09C29">NET_DVR_EVENT_SCHEDULE</a>) are returned by the output
+                                        buffer (<span class="keyword parmname">lpOutBuffer</span>) of
+                                        structure <a class="xref" href="GUID-E88C6E31-1515-475E-A239-7884B6841E83.html#GUID-E88C6E31-1515-475E-A239-7884B6841E83">NET_DVR_STD_CONFIG</a>.</p>
+
+                                </div>
+
+                            </li>
+
+                            <li class="li" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-DD3F593F-8C9D-4762-A688-5E58EBC981F1">
+                                <p class="p">Call <a class="xref" href="GUID-19B97F95-5F55-48EF-9450-AC33661876D2.html#GUID-19B97F95-5F55-48EF-9450-AC33661876D2" title="Set the device parameters.">NET_DVR_SetSTDConfig</a> with "NET_DVR_SET_VEHICLE_BLOCKLIST_SCHEDULE" (command No.:
+                                    6623) and set the input buffer (<span class="keyword parmname">lpInBuffer</span>) of structure <a class="xref" href="GUID-E88C6E31-1515-475E-A239-7884B6841E83.html#GUID-E88C6E31-1515-475E-A239-7884B6841E83">NET_DVR_STD_CONFIG</a> to
+                                        <a class="xref" href="GUID-F970436C-0026-4E60-9A96-D66F33D09C29.html#GUID-F970436C-0026-4E60-9A96-D66F33D09C29">NET_DVR_EVENT_SCHEDULE</a> for
+                                    setting arming schedule.</p>
+
+                            </li>
+
+                        </ol>
+
+                    </li>
+
+                    <li class="li choice" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-D89E3247-875A-4384-85E9-7D72B06C9E02">
+                        <p class="p">Configure arming schedule for allowlist ANPR alarm</p>
+
+                        <ol class="ol" type="a" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__OL_JCL_DST_53B">
+                            <li class="li" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-7DF86061-F8B8-409D-AC4F-2114A6B1ACBF">
+                                <p class="p">Call <a class="xref" href="GUID-70CBC000-1A54-4359-BBD8-7C4013B63D73.html#GUID-70CBC000-1A54-4359-BBD8-7C4013B63D73" title="Get the device configuration information.">NET_DVR_GetSTDConfig</a> with "NET_DVR_GET_VEHICLE_ALLOWLIST_SCHEDULE" (command No:
+                                    6624) to get the configured or existing arming schedule of
+                                    allowlist ANPR alarm for reference.</p>
+
+                                <div class="note note" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-98FB5928-228C-4695-A376-1217DC6C2B5F"><span class="notetitle">Note:</span> 
+                                    <p class="p">The arming schedule parameters (<a class="xref" href="GUID-F970436C-0026-4E60-9A96-D66F33D09C29.html#GUID-F970436C-0026-4E60-9A96-D66F33D09C29">NET_DVR_EVENT_SCHEDULE</a>)
+                                        are returned by the output buffer (<span class="keyword parmname">lpOutBuffer</span>) of structure <a class="xref" href="GUID-E88C6E31-1515-475E-A239-7884B6841E83.html#GUID-E88C6E31-1515-475E-A239-7884B6841E83">NET_DVR_STD_CONFIG</a>.</p>
+
+                                </div>
+
+                            </li>
+
+                            <li class="li" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-2C73E776-F14B-4FCD-905A-59141DF4499A">
+                                <p class="p">Call <a class="xref" href="GUID-19B97F95-5F55-48EF-9450-AC33661876D2.html#GUID-19B97F95-5F55-48EF-9450-AC33661876D2" title="Set the device parameters.">NET_DVR_SetSTDConfig</a> with "NET_DVR_SET_VEHICLE_ALLOWLIST_SCHEDULE" (command No.:
+                                    6625) and set the input buffer (<span class="keyword parmname">lpInBuffer</span>) of structure <a class="xref" href="GUID-E88C6E31-1515-475E-A239-7884B6841E83.html#GUID-E88C6E31-1515-475E-A239-7884B6841E83">NET_DVR_STD_CONFIG</a> to
+                                        <a class="xref" href="GUID-F970436C-0026-4E60-9A96-D66F33D09C29.html#GUID-F970436C-0026-4E60-9A96-D66F33D09C29">NET_DVR_EVENT_SCHEDULE</a> for
+                                    setting arming schedule.</p>
+
+                            </li>
+
+                        </ol>
+
+                    </li>
+
+                </ul>
+
+            </li>
+<li class="li step stepexpand" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-C33C1091-2F42-4038-96A1-922AD3A35476"><strong>Optional: </strong>
+                <span class="ph cmd">Call <a class="xref" href="GUID-B0CBE0E1-0AF2-45C8-B1A0-9CA90956081E.html#GUID-B0CBE0E1-0AF2-45C8-B1A0-9CA90956081E" title="Get the device capabilities.">NET_DVR_GetSTDAbility</a>, set the <span class="keyword parmname">dwAbilityType</span> to "NET_DVR_GET_EVENT_TRIGGERS_CAPABILITIES"
+                    (value: 3501), and set condition parameter <span class="keyword parmname">lpCondBuffer</span> in the structure of <a class="xref" href="GUID-DB3345B5-B4EF-4491-92E3-4325AB9E1597.html#GUID-DB3345B5-B4EF-4491-92E3-4325AB9E1597">NET_DVR_STD_ABILITY</a> to "NULL" for getting the configuration
+                    capability of blocklist and allowlist ANPR alarm linkage.</span>
+                <div class="itemgroup stepresult">
+                    <p class="p">The configuration capability is returned in the message <a class="xref" href="GUID-DC6B9540-35EE-4529-812C-EADCA8E6B11E.html#GUID-DC6B9540-35EE-4529-812C-EADCA8E6B11E" title="XML message about linkage capabilities of different alarm categories">XML_EventTriggersCap</a> by the output parameter <span class="keyword parmname">lpOutBuffer</span> in the structure of <a class="xref" href="GUID-DB3345B5-B4EF-4491-92E3-4325AB9E1597.html#GUID-DB3345B5-B4EF-4491-92E3-4325AB9E1597">NET_DVR_STD_ABILITY</a>.</p>
+
+                </div>
+            </li>
+<li class="li step stepexpand" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-395F39AC-7ADE-4B53-B295-EF4EF62A06F2">
+                <span class="ph cmd">Configure linkage action for blocklist ANPR alarm or allowlist ANPR
+                    alarm.</span>
+                <ul class="ul choices" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__CHOICES_KPT_ZX2_XFB">
+                    <li class="li choice" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-C5418FD9-9453-4ABB-A6BF-B124E0D3B9FF">
+                        <p class="p">Configure linkage action for blocklist ANPR alarm</p>
+
+                        <ol class="ol" type="a" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__OL_SNW_ZX2_XFB">
+                            <li class="li" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-55A1DF55-8143-4C6C-A6CC-C981C897CC02">
+                                <p class="p">Call <a class="xref" href="GUID-70CBC000-1A54-4359-BBD8-7C4013B63D73.html#GUID-70CBC000-1A54-4359-BBD8-7C4013B63D73" title="Get the device configuration information.">NET_DVR_GetSTDConfig</a> with "NET_DVR_GET_VEHICLE_BLOCKLIST_EVENT_TRIGGER" (command
+                                    No.: 6626) to get the configured or existing linkage action of
+                                    blocklist ANPR alarm for reference.</p>
+
+                                <div class="note note" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-8E8C9326-6597-486D-9B56-366B14BCB449"><span class="notetitle">Note:</span> 
+                                    <p class="p">The linkage action parameters (<a class="xref" href="GUID-68B9519F-65C6-43C9-92FE-7E17C9A4EC4B.html#GUID-68B9519F-65C6-43C9-92FE-7E17C9A4EC4B">NET_DVR_EVENT_TRIGGER</a>)
+                                        are returned by the output buffer (<span class="keyword parmname">lpOutBuffer</span>) of structure <a class="xref" href="GUID-E88C6E31-1515-475E-A239-7884B6841E83.html#GUID-E88C6E31-1515-475E-A239-7884B6841E83">NET_DVR_STD_CONFIG</a>.</p>
+
+                                </div>
+
+                            </li>
+
+                            <li class="li" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-78B11C17-E4D0-45CA-98CF-702C9D14F9B7">
+                                <p class="p">Call <a class="xref" href="GUID-19B97F95-5F55-48EF-9450-AC33661876D2.html#GUID-19B97F95-5F55-48EF-9450-AC33661876D2" title="Set the device parameters.">NET_DVR_SetSTDConfig</a> with "NET_DVR_SET_VEHICLE_BLOCKLIST_EVENT_TRIGGER" (command
+                                    No.: 6627) and set the input buffer (<span class="keyword parmname">lpInBuffer</span>) of structure <a class="xref" href="GUID-E88C6E31-1515-475E-A239-7884B6841E83.html#GUID-E88C6E31-1515-475E-A239-7884B6841E83">NET_DVR_STD_CONFIG</a> to
+                                        <a class="xref" href="GUID-68B9519F-65C6-43C9-92FE-7E17C9A4EC4B.html#GUID-68B9519F-65C6-43C9-92FE-7E17C9A4EC4B">NET_DVR_EVENT_TRIGGER</a> for
+                                    setting linkage action.</p>
+
+                            </li>
+
+                        </ol>
+
+                    </li>
+
+                    <li class="li choice" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-C3C6F0C3-9896-40AB-99B4-931C826EBC84">
+                        <p class="p">Configure linkage action for allowlist ANPR alarm</p>
+
+                        <ol class="ol" type="a" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__OL_GVH_M1F_XFB">
+                            <li class="li" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-23E4F901-507F-4B0B-BB4F-AE5522DF827F">
+                                <p class="p">Call <a class="xref" href="GUID-70CBC000-1A54-4359-BBD8-7C4013B63D73.html#GUID-70CBC000-1A54-4359-BBD8-7C4013B63D73" title="Get the device configuration information.">NET_DVR_GetSTDConfig</a> with "NET_DVR_GET_VEHICLE_ALLOWLIST_EVENT_TRIGGER" (command
+                                    No.: 6628) to get the configured or existing linkage action of
+                                    allowlist ANPR alarm for reference.</p>
+
+                                <div class="note note" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-68F9812E-4A4A-4F94-8772-A212A85DF53B"><span class="notetitle">Note:</span> 
+                                    <p class="p">The linkage action parameters (<a class="xref" href="GUID-68B9519F-65C6-43C9-92FE-7E17C9A4EC4B.html#GUID-68B9519F-65C6-43C9-92FE-7E17C9A4EC4B">NET_DVR_EVENT_TRIGGER</a>)
+                                        are returned by the output buffer (<span class="keyword parmname">lpOutBuffer</span>) of structure <a class="xref" href="GUID-E88C6E31-1515-475E-A239-7884B6841E83.html#GUID-E88C6E31-1515-475E-A239-7884B6841E83">NET_DVR_STD_CONFIG</a>.</p>
+
+                                </div>
+
+                            </li>
+
+                            <li class="li" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-6742A54D-1D9D-4DAB-8EDF-9C29D4A3B9F4">
+                                <p class="p">Call <a class="xref" href="GUID-19B97F95-5F55-48EF-9450-AC33661876D2.html#GUID-19B97F95-5F55-48EF-9450-AC33661876D2" title="Set the device parameters.">NET_DVR_SetSTDConfig</a> with "NET_DVR_SET_VEHICLE_ALLOWLIST_EVENT_TRIGGER" (command
+                                    No.: 6629) and set the input buffer (<span class="keyword parmname">lpInBuffer</span>) of structure <a class="xref" href="GUID-E88C6E31-1515-475E-A239-7884B6841E83.html#GUID-E88C6E31-1515-475E-A239-7884B6841E83">NET_DVR_STD_CONFIG</a> to <a class="xref" href="GUID-68B9519F-65C6-43C9-92FE-7E17C9A4EC4B.html#GUID-68B9519F-65C6-43C9-92FE-7E17C9A4EC4B">NET_DVR_EVENT_TRIGGER</a> for
+                                    setting linkage action.</p>
+
+                            </li>
+
+                        </ol>
+
+                    </li>
+
+                </ul>
+
+            </li>
+<li class="li step stepexpand" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-4E26D55C-F67A-4A75-9CC2-ED1BB41A062F"><strong>Optional: </strong>
+                <span class="ph cmd">Receive blocklist and allowlist ANPR alarm in arming mode (see <a class="xref" href="GUID-2E9A4B00-CF79-4017-B14E-A36531B1C46D.html#GUID-2E9A4B00-CF79-4017-B14E-A36531B1C46D" title="When the alarm is triggered or the event occurred, the secondarily developed third-party platform can automatically connect and send alarm/event uploading command to the device, and then the device uploads the alarm/event information to the platform for receiving.">Receive Alarm/Event in Arming Mode</a>) or listening mode (see <a class="xref" href="GUID-0F8FE640-001D-4583-9CD3-62F91B30D0A1.html#GUID-0F8FE640-001D-4583-9CD3-62F91B30D0A1" title="When alarm is triggered or event occurred, the device uploads the alarm/event information automatically, so you can configure the listening address and port for listening and receiving the alarm/event in the secondarily developed third-part platform.">Receive Alarm/Event in Listening Mode</a>) when alarm is triggered.</span>
+                <div class="itemgroup info">
+                    <div class="note note" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-66D01F47-9364-4F24-ABBA-2315EA533738"><span class="notetitle">Note:</span> 
+                        <ul class="ul" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__UL_CC4_M2F_XFB">
+                            <li class="li" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-C5D4853A-88C0-444E-99D8-39ED38F793D7">
+                                <p class="p">The commands (<span class="keyword parmname">lCommand</span>) to receive blocklist and allowlist
+                                    ANPR alarms should be set to "COMM_VEHICLE_CONTROL_ALARM"
+                                    (command No.: 0x3059) in <a class="xref" href="GUID-3C513730-D89A-40D2-A25E-C994310578D2.html#GUID-3C513730-D89A-40D2-A25E-C994310578D2" title="Set callback functions for getting the video data.">NET_DVR_SetDVRMessageCallBack_V50</a> and <a class="xref" href="GUID-F3E1CB85-D785-4643-B901-0CEEED3B9B76.html#GUID-F3E1CB85-D785-4643-B901-0CEEED3B9B76" title="Register callback function for receiving alarm/event information and start listening (supports multiple threads).">NET_DVR_StartListen_V30</a>. </p>
+
+                            </li>
+
+                            <li class="li" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-CAE99F99-5D72-4D9D-BE76-50D5B72EE564">
+                                <p class="p">For alarm details, refer to the structure of <a class="xref" href="GUID-7A9810E8-AA24-4B35-9FE2-0F2113EA8385.html#GUID-7A9810E8-AA24-4B35-9FE2-0F2113EA8385" title="Structure about the information of blocklist and allowlist ANPR alarm.">NET_DVR_VEHICLE_CONTROL_ALARM</a>.</p>
+
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+            </li>
+</ol>
+
+<div class="section postreq" id="GUID-B721CFE2-D92D-4F3E-AB23-7664E6A3D9AD__GUID-7FFE8939-D04D-4945-8450-0B243B0285ED">
+            <p class="p">Call <a class="xref" href="GUID-FF96FD6A-755A-49EF-86B0-DE6067B8C023.html#GUID-FF96FD6A-755A-49EF-86B0-DE6067B8C023" title="Log out from devices.">NET_DVR_Logout</a> and <a class="xref" href="GUID-183BE60B-6A4D-4D46-B304-CAC198701643.html#GUID-183BE60B-6A4D-4D46-B304-CAC198701643" title="Release the resources after the program is ended.">NET_DVR_Cleanup</a> to log out from device and release resources.</p>
+
+        </div>
+
+</div>
+
+</div>
+							
+							
+							
+						</div>
+						<nav role="navigation" class="col-lg-4 col-md-4 col-sm-4 col-xs-12 navbar" id="wh_side_toc" style="display:none">
+							
+						</nav>
+					</div>
+				</div>
+			</div>
+		</div> 
+		<!-- Latest compiled and minified JavaScript -->
+		<script type="text/javascript" src="daksys-webhelp/resources/bootstrap/js/bootstrap.min.js"></script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/hik_topic.js"></script>
+		<!-- <script type="text/javascript" src="${daksys-webhelp-template-dir}/resources/js/wt_default.js?buildId=${daksys-webhelp-build-number}" /> -->
+		<!-- Expand/collapse support -->
+		<script type="text/javascript" src="daksys-webhelp/template/resources/js/wt_expand.js?buildId=2017042020"></script>
+		
+		
+	</body>
+</html>

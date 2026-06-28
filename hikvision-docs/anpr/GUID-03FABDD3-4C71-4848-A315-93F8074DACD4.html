@@ -1,0 +1,370 @@
+
+<!DOCTYPE html
+  PUBLIC "" "about:legacy-compat">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:whc="http://www.daksys.com/webhelp/components" xml:lang="en-us" lang="en-us">
+	<head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />        
+      <meta name="copyright" content="(C) Copyright 2005" /><meta name="DC.rights.owner" content="(C) Copyright 2005" /><meta name="DC.Type" content="reference" /><meta name="DC.Title" content="VTR_RESULT" /><meta name="abstract" content="Enumerate the vehicle type recognition results." /><meta name="description" content="Enumerate the vehicle type recognition results." /><meta name="DC.Relation" scheme="URI" content="GUID-763D9DC9-B161-47F9-AFAF-0E663F28FD2A.html" /><meta name="DC.Format" content="XHTML" /><meta name="DC.Identifier" content="GUID-03FABDD3-4C71-4848-A315-93F8074DACD4" /><meta name="DC.Language" content="en-US" /><title>VTR_RESULT</title><!--  Generated with dksgen version 19.0, build number 2017042020.  --><meta http-equiv="X-UA-Compatible" content="IE=edge,Chrome=1" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta http-equiv="X-UA-Compatible" content="IE=edge,Chrome=1" /><meta name="wh-path2root" content="index.html" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/resources/css/commonltr.css?buildId=2017042020" />
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/resources/css/webhelp_responsive_topic.css?buildId=2017042020" />
+		<!-- Latest compiled and minified Bootstrap CSS -->
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/resources/bootstrap/css/bootstrap.min.css" />
+		<!-- Bootstrap Optional theme -->
+		<link rel="stylesheet" href="daksys-webhelp/resources/bootstrap/css/bootstrap-theme.min.css" />
+		<link rel="stylesheet" href="daksys-webhelp/resources/js/jquery-ui.min.css" />
+		<!-- Changes and comments, as side-notes  -->
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/resources/css/p-side-notes.css?buildId=2017042020" />
+		<!-- Template default styles  -->
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/template/resources/css/wt_default.css?buildId=2017042020" />
+		<!-- Expand-collapse support styles  -->
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/template/resources/css/wt_expand.css?buildId=2017042020" />
+		<script type="text/javascript" src="daksys-webhelp/resources/js/jquery-3.1.1.min.js">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/localization/strings.js?buildId=2017042020">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/localization.js?buildId=2017042020">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/parseuri.js?buildId=2017042020">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/jquery.cookie.js">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/jquery-ui.min.js">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/jquery.highlight-3.js">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/browserDetect.js">
+			<!---->
+		</script>
+		<!-- BnStart No37 -->
+		<script type="text/javascript" src="daksys-webhelp/resources/js/image-resize.js">
+			<!---->
+		</script>
+		<!-- BnStart No37 -->
+		<!-- Skin resources -->
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/template/variants/tiles/custom/skin.css?buildId=2017042020" /><link rel="stylesheet" type="text/css" href="daksys-webhelp/template/variants/tiles/custom/watermark.css?buildId=2017042020" />
+		<!-- EXM-36950 - Expand the args.hdf parameter here -->
+		
+		<!-- EXM-36950 - webhelp.fragment.head :topic -->
+		
+	</head>
+	<body class="wh_topic_page frmBody" id="GUID-03FABDD3-4C71-4848-A315-93F8074DACD4" onload="topicOnload()">
+		<!-- get_lang -->
+		<div id="lang" style="display:none">en-US</div><div id="mapoutputclass" style="display:none"></div>
+		<input hidden="hidden" id="UDCode" value="" /><input hidden="hidden" id="UDTrademark" value="" /><input hidden="hidden" id="Trademark" value="" />
+		<div class="content_area" id="content_area">
+			<div id="container_body" class="container">
+				<div id="container_body_right">
+					<div class="row">
+						<div id="contentArea">
+							<div class=" wh_topic_content body ">
+    <h1 class="title topictitle1">VTR_RESULT</h1>
+
+
+<div class="body refbody"><p class="shortdesc">Enumerate the vehicle type recognition results.</p>
+
+<div class="section" id="GUID-03FABDD3-4C71-4848-A315-93F8074DACD4__GUID-493378E2-79B6-492A-8D4F-8C55E073457B"><h2 class="title sectiontitle">Enumeration Definition</h2>
+      
+      <pre class="pre codeblock">typedef enum _VTR_RESULT{
+  VTR_RESULT_OTHER              = 0,
+  VTR_RESULT_BUS                = 1,
+  VTR_RESULT_TRUCK              = 2,
+  VTR_RESULT_CAR                = 3,
+  VTR_RESULT_MINIBUS            = 4,
+  VTR_RESULT_SMALLTRUCK         = 5,
+  VTR_RESULT_HUMAN              = 6,
+  VTR_RESULT_TUMBREL            = 7,
+  VTR_RESULT_TRIKE              = 8,
+  VTR_RESULT_SUV_MPV            = 9,
+  VTR_RESULT_MEDIUM_BUS         = 10,
+  VTR_RESULT_MOTOR_VEHICLE      = 11,
+  VTR_RESULT_NON_MOTOR_VEHICLE  = 12,
+  VTR_RESULT_SMALLCAR           = 13,
+  VTR_RESULT_MICROCAR           = 14,
+  VTR_RESULT_PICKUP             = 15,
+  VTR_RESULT_CONTAINER_TRUCK    = 16,
+  VTR_RESULT_MINI_TRUCK         = 17,
+  VTR_RESULT_SLAG_CAR           = 18,
+  VTR_RESULT_CRANE              = 19,
+  VTR_RESULT_OIL_TANK_TRUCK     = 20,
+  VTR_RESULT_CONCRETE_MIXER     = 21,
+  VTR_RESULT_PLATFORM_TRAILER   = 22,
+  VTR_RESULT_HATCHBACK          = 23,
+  VTR_RESULT_SALOON             = 24,
+  VTR_RESULT_SPORT_SEDAN        = 25
+}VTR_RESULT;</pre>
+
+    </div>
+
+    <div class="section" id="GUID-03FABDD3-4C71-4848-A315-93F8074DACD4__GUID-E7B7BD8A-AF0C-401B-849C-0B34A2580EAB"><h2 class="title sectiontitle">Members</h2>
+      
+      <dl class="dl parml">
+        
+          <dt class="dt pt dlterm"><a name="GUID-03FABDD3-4C71-4848-A315-93F8074DACD4__GUID-4C14DB31-B5EF-4715-BF61-462138576F77"><!-- --></a>VTR_RESULT_OTHER</dt>
+
+          <dd class="dd pd">
+            <p class="p">Unknown.</p>
+
+          </dd>
+
+        
+        
+          <dt class="dt pt dlterm"><a name="GUID-03FABDD3-4C71-4848-A315-93F8074DACD4__GUID-29DA34BA-D300-41EF-AB81-EA9658AEB55B"><!-- --></a>VTR_RESULT_BUS</dt>
+
+          <dd class="dd pd">
+            <p class="p">Bus.</p>
+
+          </dd>
+
+        
+        
+          <dt class="dt pt dlterm"><a name="GUID-03FABDD3-4C71-4848-A315-93F8074DACD4__GUID-56E05C03-EC3A-4C64-8C12-2CB4110782D8"><!-- --></a>VTR_RESULT_TRUCK</dt>
+
+          <dd class="dd pd">
+            <p class="p">Truck.</p>
+
+          </dd>
+
+        
+        
+          <dt class="dt pt dlterm"><a name="GUID-03FABDD3-4C71-4848-A315-93F8074DACD4__GUID-2386D32B-5A6F-4C2F-817F-250B268B093E"><!-- --></a>VTR_RESULT_CAR</dt>
+
+          <dd class="dd pd">
+            <p class="p">Car.</p>
+
+          </dd>
+
+        
+        
+          <dt class="dt pt dlterm"><a name="GUID-03FABDD3-4C71-4848-A315-93F8074DACD4__GUID-C747E2ED-4D1B-4720-964D-A0A9A35D59F3"><!-- --></a>VTR_RESULT_MINIBUS</dt>
+
+          <dd class="dd pd">
+            <p class="p">Minivan.</p>
+
+          </dd>
+
+        
+        
+          <dt class="dt pt dlterm"><a name="GUID-03FABDD3-4C71-4848-A315-93F8074DACD4__GUID-BC6D8166-823C-4539-A6A5-397C99783551"><!-- --></a>VTR_RESULT_SMALLTRUCK</dt>
+
+          <dd class="dd pd">
+            <p class="p">Light truck.</p>
+
+          </dd>
+
+        
+        
+          <dt class="dt pt dlterm"><a name="GUID-03FABDD3-4C71-4848-A315-93F8074DACD4__GUID-D8930EFC-D493-4631-A92F-7267E554A8FB"><!-- --></a>VTR_RESULT_HUMAN</dt>
+
+          <dd class="dd pd">
+            <p class="p">Pedestrian.</p>
+
+          </dd>
+
+        
+        
+          <dt class="dt pt dlterm"><a name="GUID-03FABDD3-4C71-4848-A315-93F8074DACD4__GUID-CE5D7A95-D0C1-4E2A-9E87-33554E5FD678"><!-- --></a>VTR_RESULT_TUMBREL</dt>
+
+          <dd class="dd pd">
+            <p class="p">Two wheeler.</p>
+
+          </dd>
+
+        
+        
+          <dt class="dt pt dlterm"><a name="GUID-03FABDD3-4C71-4848-A315-93F8074DACD4__GUID-165753BA-5B40-4EC5-BDF8-0E1A3E2C468A"><!-- --></a>VTR_RESULT_TRIKE</dt>
+
+          <dd class="dd pd">
+            <p class="p">Tricycle.</p>
+
+          </dd>
+
+        
+        
+          <dt class="dt pt dlterm"><a name="GUID-03FABDD3-4C71-4848-A315-93F8074DACD4__GUID-7B9BA13B-BA5D-426B-B30B-623603CE463F"><!-- --></a>VTR_RESULT_SUV_MPV</dt>
+
+          <dd class="dd pd">
+            <p class="p">SUV/MPV.</p>
+
+          </dd>
+
+        
+        
+          <dt class="dt pt dlterm"><a name="GUID-03FABDD3-4C71-4848-A315-93F8074DACD4__GUID-A149C887-6256-4A0D-AAFE-E31091BD8601"><!-- --></a>VTR_RESULT_MEDIUM_BUS</dt>
+
+          <dd class="dd pd">
+            <p class="p">Middle-sized bus.</p>
+
+          </dd>
+
+        
+        
+          <dt class="dt pt dlterm"><a name="GUID-03FABDD3-4C71-4848-A315-93F8074DACD4__GUID-BAEA9917-8931-4060-B2E0-56FAEF75D36D"><!-- --></a>VTR_RESULT_MOTOR_VEHICLE</dt>
+
+          <dd class="dd pd">
+            <p class="p">Motor vehicle.</p>
+
+          </dd>
+
+        
+        
+          <dt class="dt pt dlterm"><a name="GUID-03FABDD3-4C71-4848-A315-93F8074DACD4__GUID-E309112C-55D9-4490-93BE-7959C1589DCE"><!-- --></a>VTR_RESULT_NON_MOTOR_VEHICLE</dt>
+
+          <dd class="dd pd">
+            <p class="p">Non-motor vehicle.</p>
+
+          </dd>
+
+        
+        
+          <dt class="dt pt dlterm"><a name="GUID-03FABDD3-4C71-4848-A315-93F8074DACD4__GUID-7D845BF5-4C5E-4F87-ADF1-167DA89340EF"><!-- --></a>VTR_RESULT_SMALLCAR</dt>
+
+          <dd class="dd pd">
+            <p class="p">Small sedan.</p>
+
+          </dd>
+
+        
+        
+          <dt class="dt pt dlterm"><a name="GUID-03FABDD3-4C71-4848-A315-93F8074DACD4__GUID-B71FD965-7B4F-4FEE-A7DF-AEFCC3F62E0F"><!-- --></a>VTR_RESULT_MICROCAR</dt>
+
+          <dd class="dd pd">
+            <p class="p">Mini sedan.</p>
+
+          </dd>
+
+        
+        
+          <dt class="dt pt dlterm"><a name="GUID-03FABDD3-4C71-4848-A315-93F8074DACD4__GUID-E707B2E1-2A1E-4D15-B937-1A852EE73E2A"><!-- --></a>VTR_RESULT_PICKUP</dt>
+
+          <dd class="dd pd">
+            <p class="p">Pick-up truck.</p>
+
+          </dd>
+
+        
+        
+          <dt class="dt pt dlterm"><a name="GUID-03FABDD3-4C71-4848-A315-93F8074DACD4__GUID-8537030D-EA81-405D-AE3A-4F41F8FE6F2C"><!-- --></a>VTR_RESULT_CONTAINER_TRUCK</dt>
+
+          <dd class="dd pd">
+            <p class="p">Container truck.</p>
+
+          </dd>
+
+        
+        
+          <dt class="dt pt dlterm"><a name="GUID-03FABDD3-4C71-4848-A315-93F8074DACD4__GUID-59B9AAB3-58F2-45E2-AA80-E303DF5FE9A8"><!-- --></a>VTR_RESULT_MINI_TRUCK</dt>
+
+          <dd class="dd pd">
+            <p class="p">Mini cargo truck.</p>
+
+          </dd>
+
+        
+        
+          <dt class="dt pt dlterm"><a name="GUID-03FABDD3-4C71-4848-A315-93F8074DACD4__GUID-9356EA18-E416-4CDA-92C3-72EBFBAF2103"><!-- --></a>VTR_RESULT_SLAG_CAR</dt>
+
+          <dd class="dd pd">
+            <p class="p">Dump truck.</p>
+
+          </dd>
+
+        
+        
+          <dt class="dt pt dlterm"><a name="GUID-03FABDD3-4C71-4848-A315-93F8074DACD4__GUID-8FA2B4D3-5915-4BFE-9090-C7C9991403F4"><!-- --></a>VTR_RESULT_CRANE</dt>
+
+          <dd class="dd pd">
+            <p class="p">Construction vehicle.</p>
+
+          </dd>
+
+        
+        
+          <dt class="dt pt dlterm"><a name="GUID-03FABDD3-4C71-4848-A315-93F8074DACD4__GUID-3ADE4B5E-824F-43E7-B9D6-EFA0F6907DAA"><!-- --></a>VTR_RESULT_OIL_TANK_TRUCK</dt>
+
+          <dd class="dd pd">
+            <p class="p">Oil tank truck.</p>
+
+          </dd>
+
+        
+        
+          <dt class="dt pt dlterm"><a name="GUID-03FABDD3-4C71-4848-A315-93F8074DACD4__GUID-5FC47F40-DD70-4AAD-8AA1-BB6F3EBAB91E"><!-- --></a>VTR_RESULT_CONCRETE_MIXER</dt>
+
+          <dd class="dd pd">
+            <p class="p">Concrete mixer.</p>
+
+          </dd>
+
+        
+        
+          <dt class="dt pt dlterm"><a name="GUID-03FABDD3-4C71-4848-A315-93F8074DACD4__GUID-BE15BEF1-6273-4C5B-A131-1CE81C2D5BB1"><!-- --></a>VTR_RESULT_PLATFORM_TRAILER</dt>
+
+          <dd class="dd pd">
+            <p class="p">Flatbed trailer.</p>
+
+          </dd>
+
+        
+        
+          <dt class="dt pt dlterm"><a name="GUID-03FABDD3-4C71-4848-A315-93F8074DACD4__GUID-05432D3F-4318-4EB7-8995-0B17BC42652C"><!-- --></a>VTR_RESULT_HATCHBACK</dt>
+
+          <dd class="dd pd">
+            <p class="p">Hatchback.</p>
+
+          </dd>
+
+        
+        
+          <dt class="dt pt dlterm"><a name="GUID-03FABDD3-4C71-4848-A315-93F8074DACD4__GUID-2B79827E-65F6-4E2C-AE58-A7F0C099BE2C"><!-- --></a>VTR_RESULT_SALOON</dt>
+
+          <dd class="dd pd">
+            <p class="p">Saloon.</p>
+
+          </dd>
+
+        
+        
+          <dt class="dt pt dlterm"><a name="GUID-03FABDD3-4C71-4848-A315-93F8074DACD4__GUID-CE109499-1730-4AF2-A341-83910D15DB18"><!-- --></a>VTR_RESULT_SPORT_SEDAN</dt>
+
+          <dd class="dd pd">
+            <p class="p">Sports sedan.</p>
+
+          </dd>
+
+        
+      </dl>
+
+    </div>
+
+</div>
+
+
+</div>
+							
+							
+							
+						</div>
+						<nav role="navigation" class="col-lg-4 col-md-4 col-sm-4 col-xs-12 navbar" id="wh_side_toc" style="display:none">
+							<div class=" wh_side_toc "><ul class="hidden-print"><li><span class="topicref"><a href="GUID-7C6F0093-71BF-4DC7-8507-EBF80C8681C9.html">Structure and Enumeration</a></span><ul class="nav nav-list"><li><span class="topicref"><a href="GUID-BCE18B45-ED38-4FA8-ACB4-5A643DD9D848.html">Data Structure</a></span></li><li><span class="topicref"><a href="GUID-763D9DC9-B161-47F9-AFAF-0E663F28FD2A.html">Enumeration</a></span><ul class="nav nav-list"><li><span class="topicref"><a href="GUID-515AE0E5-6AE5-4AEF-A2BD-A8CB1EB9A54A.html">COUNTRY_INDEX</a></span></li><li><span class="topicref"><a href="GUID-DBF4EBF4-7600-4A29-A55F-D64802838E9E.html">CR_INDEX</a></span></li><li><span class="topicref"><a href="GUID-34A41D61-8DA0-41C9-99ED-7159111FCEEA.html">NET_SDK_DOWNLOAD_TYPE</a></span></li><li><span class="topicref"><a href="GUID-576C3694-A8D3-44A4-B23B-46D3AA8F3AC1.html">NET_SDK_UPLOAD_TYPE</a></span></li><li><span class="topicref"><a href="GUID-9F4CD40E-5576-4572-951A-05DA88AF5682.html">VLR_VEHICLE_CLASS</a></span></li><li class="active"><span class="topicref">VTR_RESULT</span></li></ul></li></ul></li></ul></div>
+						</nav>
+					</div>
+				</div>
+			</div>
+		</div> 
+		<!-- Latest compiled and minified JavaScript -->
+		<script type="text/javascript" src="daksys-webhelp/resources/bootstrap/js/bootstrap.min.js"></script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/hik_topic.js"></script>
+		<!-- <script type="text/javascript" src="${daksys-webhelp-template-dir}/resources/js/wt_default.js?buildId=${daksys-webhelp-build-number}" /> -->
+		<!-- Expand/collapse support -->
+		<script type="text/javascript" src="daksys-webhelp/template/resources/js/wt_expand.js?buildId=2017042020"></script>
+		
+		
+	</body>
+</html>

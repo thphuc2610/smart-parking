@@ -1,0 +1,147 @@
+
+<!DOCTYPE html
+  PUBLIC "" "about:legacy-compat">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:whc="http://www.daksys.com/webhelp/components" xml:lang="en-us" lang="en-us">
+	<head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />        
+      <meta name="copyright" content="(C) Copyright 2005" /><meta name="DC.rights.owner" content="(C) Copyright 2005" /><meta name="DC.Type" content="task" /><meta name="DC.Title" content="Control Barrier Gate Status" /><meta name="abstract" content="In the entrance and exit scene, you can remotely control the barrier gate status via device network SDK, such as falling the gate, rising the gate, stopping the gate at a certain position, and locking the gate." /><meta name="description" content="In the entrance and exit scene, you can remotely control the barrier gate status via device network SDK, such as falling the gate, rising the gate, stopping the gate at a certain position, and locking the gate." /><meta name="DC.Format" content="XHTML" /><meta name="DC.Identifier" content="GUID-8E552B12-9AE6-4055-8988-9312324491CD" /><meta name="DC.Language" content="en-US" /><title>Control Barrier Gate Status</title><!--  Generated with dksgen version 19.0, build number 2017042020.  --><meta http-equiv="X-UA-Compatible" content="IE=edge,Chrome=1" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta http-equiv="X-UA-Compatible" content="IE=edge,Chrome=1" /><meta name="wh-path2root" content="index.html" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/resources/css/commonltr.css?buildId=2017042020" />
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/resources/css/webhelp_responsive_topic.css?buildId=2017042020" />
+		<!-- Latest compiled and minified Bootstrap CSS -->
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/resources/bootstrap/css/bootstrap.min.css" />
+		<!-- Bootstrap Optional theme -->
+		<link rel="stylesheet" href="daksys-webhelp/resources/bootstrap/css/bootstrap-theme.min.css" />
+		<link rel="stylesheet" href="daksys-webhelp/resources/js/jquery-ui.min.css" />
+		<!-- Changes and comments, as side-notes  -->
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/resources/css/p-side-notes.css?buildId=2017042020" />
+		<!-- Template default styles  -->
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/template/resources/css/wt_default.css?buildId=2017042020" />
+		<!-- Expand-collapse support styles  -->
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/template/resources/css/wt_expand.css?buildId=2017042020" />
+		<script type="text/javascript" src="daksys-webhelp/resources/js/jquery-3.1.1.min.js">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/localization/strings.js?buildId=2017042020">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/localization.js?buildId=2017042020">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/parseuri.js?buildId=2017042020">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/jquery.cookie.js">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/jquery-ui.min.js">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/jquery.highlight-3.js">
+			<!---->
+		</script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/browserDetect.js">
+			<!---->
+		</script>
+		<!-- BnStart No37 -->
+		<script type="text/javascript" src="daksys-webhelp/resources/js/image-resize.js">
+			<!---->
+		</script>
+		<!-- BnStart No37 -->
+		<!-- Skin resources -->
+		<link rel="stylesheet" type="text/css" href="daksys-webhelp/template/variants/tiles/custom/skin.css?buildId=2017042020" /><link rel="stylesheet" type="text/css" href="daksys-webhelp/template/variants/tiles/custom/watermark.css?buildId=2017042020" />
+		<!-- EXM-36950 - Expand the args.hdf parameter here -->
+		
+		<!-- EXM-36950 - webhelp.fragment.head :topic -->
+		
+	</head>
+	<body class="wh_topic_page frmBody" id="GUID-8E552B12-9AE6-4055-8988-9312324491CD" onload="topicOnload()">
+		<!-- get_lang -->
+		<div id="lang" style="display:none">en-US</div><div id="mapoutputclass" style="display:none"></div>
+		<input hidden="hidden" id="UDCode" value="" /><input hidden="hidden" id="UDTrademark" value="" /><input hidden="hidden" id="Trademark" value="" />
+		<div class="content_area" id="content_area">
+			<div id="container_body" class="container">
+				<div id="container_body_right">
+					<div class="row">
+						<div id="contentArea">
+							<div class=" wh_topic_content body ">
+    <h1 class="title topictitle1">Control Barrier Gate Status</h1>
+
+
+<div class="body taskbody"><p class="shortdesc">In the entrance and exit scene, you can remotely control the barrier gate
+        status via device network SDK, such as falling the gate, rising the gate, stopping the gate
+        at a certain position, and locking the gate.</p>
+
+        <div class="section prereq p" id="GUID-8E552B12-9AE6-4055-8988-9312324491CD__GUID-54749128-BE37-48F0-B9F3-935EE2E7ED82">
+            <ul class="ul" id="GUID-8E552B12-9AE6-4055-8988-9312324491CD__UL_Y22_KZY_WFB">
+                <li class="li" id="GUID-8E552B12-9AE6-4055-8988-9312324491CD__GUID-E36B2604-7A20-4F4B-9FAF-20CBDFD75A00">
+                    <p class="p">Make sure you have called <a class="xref" href="GUID-418DA3BC-68AB-4C21-98B7-366E1228C5F4.html#GUID-418DA3BC-68AB-4C21-98B7-366E1228C5F4" title="Initialize the programming environment before calling other APIs.">NET_DVR_Init</a> to initialize the integration environment.</p>
+
+                </li>
+
+                <li class="li" id="GUID-8E552B12-9AE6-4055-8988-9312324491CD__GUID-272EA360-45C6-4A3A-9EEB-9EFE37EACAB9">
+                    <p class="p">Make sure you have called <a class="xref" href="GUID-A2BD64FA-1CD2-49BF-91AC-C0C818B540B7.html#GUID-A2BD64FA-1CD2-49BF-91AC-C0C818B540B7" title="Log in to the device (supports asynchronous login).">NET_DVR_Login_V40</a> to log in to the device.</p>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+<p class="li stepsection" id="GUID-8E552B12-9AE6-4055-8988-9312324491CD__GUID-4AA7314A-DA51-428E-A2B8-90A721DE37E5">
+                <div class="fig fignone" id="GUID-8E552B12-9AE6-4055-8988-9312324491CD__FIG_CPK_WPV_MBB">
+                    
+                    <img class="image" id="GUID-8E552B12-9AE6-4055-8988-9312324491CD__IMAGE_XLR_NLY_DJB" src="GUID-F34C6AA1-6113-405A-AF4E-0ABC66180D5D-high.png" height="945" />
+                <span class="figcap">Figure 1 API Calling Flow of
+                        Controlling Barrier Gate Status</span></div>
+
+            </p><ol class="ol steps" id="GUID-8E552B12-9AE6-4055-8988-9312324491CD__GUID-49495AB8-F23C-4518-B889-4BCBD3782D5B"><li class="li step stepexpand" id="GUID-8E552B12-9AE6-4055-8988-9312324491CD__GUID-8AB21CCA-CF8A-4A24-9A83-CEA5B3F02A21">
+                <span class="ph cmd">Call <a class="xref" href="GUID-7A991358-F099-466C-A416-054DFA03D6CD.html#GUID-7A991358-F099-466C-A416-054DFA03D6CD" title="Get the device capabilities.">NET_DVR_GetDeviceAbility</a>, set the capability type (<span class="keyword parmname">dwAbilityType</span>) to
+                    "DEVICE_ABILITY_INFO" (0x011), and set <span class="keyword parmname">pInbuf</span>
+                    to <a class="xref" href="GUID-D119F79C-3A62-4EFC-8483-0CBCC2B82284.html#GUID-D119F79C-3A62-4EFC-8483-0CBCC2B82284" title="Input description message for getting intelligent traffic capability.">XML_Desc_ITDeviceAbility</a> for getting
+                    intelligent traffic capability to check whether the device supports this
+                    function.</span>
+                <div class="itemgroup stepresult">
+                    <p class="p">The intelligent traffic capability is returned in the message
+                            <a class="xref" href="GUID-E72EEFB8-5041-4C76-9DE9-49422BC1D6B4.html#GUID-E72EEFB8-5041-4C76-9DE9-49422BC1D6B4" title="ITDeviceAbility message in XML format.">XML_ITDeviceAbility</a> by <span class="keyword parmname">pOutBuf</span>.</p>
+
+                    <p class="p">If supports, the node &lt;<span class="keyword parmname">ITCAbility</span>&gt; is returned in the message, and then you can
+                        perform the following steps.</p>
+
+                    <p class="p">Otherwise, this function is not supported, please end this task.</p>
+
+                </div>
+            </li>
+<li class="li step stepexpand" id="GUID-8E552B12-9AE6-4055-8988-9312324491CD__GUID-5994E00A-037B-4713-96A1-6194DC96130C">
+                <span class="ph cmd">Call <a class="xref" href="GUID-61412615-3809-48F1-BBE6-4E0E9880AD53.html#GUID-61412615-3809-48F1-BBE6-4E0E9880AD53" title="Implement remote control.">NET_DVR_RemoteControl</a> with "NET_DVR_BARRIERGATE_CTRL" (command No.: 3128) and set <span class="keyword parmname">lpInBuffer</span> to <a class="xref" href="GUID-077877FA-3DAA-4EF8-93E4-5FC797881120.html#GUID-077877FA-3DAA-4EF8-93E4-5FC797881120" title="Barrier control parameter structure">NET_DVR_BARRIERGATE_CFG</a> for remotely controlling the barrier.</span>
+            </li>
+</ol>
+
+<div class="section postreq" id="GUID-8E552B12-9AE6-4055-8988-9312324491CD__GUID-2AFA9326-BA9D-46FA-86B4-9F68B82058D1">
+            <p class="p">Call <a class="xref" href="GUID-FF96FD6A-755A-49EF-86B0-DE6067B8C023.html#GUID-FF96FD6A-755A-49EF-86B0-DE6067B8C023" title="Log out from devices.">NET_DVR_Logout</a> and <a class="xref" href="GUID-183BE60B-6A4D-4D46-B304-CAC198701643.html#GUID-183BE60B-6A4D-4D46-B304-CAC198701643" title="Release the resources after the program is ended.">NET_DVR_Cleanup</a> to log out from device and release resources.</p>
+
+        </div>
+
+</div>
+
+</div>
+							
+							
+							
+						</div>
+						<nav role="navigation" class="col-lg-4 col-md-4 col-sm-4 col-xs-12 navbar" id="wh_side_toc" style="display:none">
+							
+						</nav>
+					</div>
+				</div>
+			</div>
+		</div> 
+		<!-- Latest compiled and minified JavaScript -->
+		<script type="text/javascript" src="daksys-webhelp/resources/bootstrap/js/bootstrap.min.js"></script>
+		<script type="text/javascript" src="daksys-webhelp/resources/js/hik_topic.js"></script>
+		<!-- <script type="text/javascript" src="${daksys-webhelp-template-dir}/resources/js/wt_default.js?buildId=${daksys-webhelp-build-number}" /> -->
+		<!-- Expand/collapse support -->
+		<script type="text/javascript" src="daksys-webhelp/template/resources/js/wt_expand.js?buildId=2017042020"></script>
+		
+		
+	</body>
+</html>

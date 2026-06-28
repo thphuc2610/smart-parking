@@ -1,0 +1,67 @@
+:root {
+  --color-primary: #1f6feb;
+  --color-primary-soft: #e8f1ff;
+  --color-primary-light: #f4f8ff;
+  --color-accent: #14b8a6;
+  --color-danger: #e5484d;
+  --color-danger-soft: #fff1f2;
+  --color-danger-border: #fecaca;
+  --color-danger-text: #991b1b;
+  --color-success: #16a34a;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8fafc;
+  --color-surface-placeholder: #f5f5f5;
+  --color-page: #e9edf2;
+  --color-border: #d7dee8;
+  --color-border-strong: #cbd5e1;
+  --color-text: #172033;
+  --color-text-muted: #64748b;
+  --color-dark: #101827;
+  --color-text-on-dark: #ffffff;
+  --radius-sm: 5px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-md: 13px;
+  --font-size-lg: 15px;
+  --font-size-xl: 18px;
+  --z-overlay: 100;
+  --z-modal: 120;
+  --shadow-panel: 0 2px 12px rgba(15, 23, 42, 0.12);
+  --shadow-notice: inset 0 -4px 0 #1f6feb;
+  --shadow-modal: 0 24px 70px rgba(15, 23, 42, 0.35);
+  --modal-width: min(620px, calc(100% - 32px));
+  --modal-min-height: 230px;
+  --modal-max-height: calc(100vh - 48px);
+
+  --staff-header-columns: 6;
+  --staff-layout-gap: 8px;
+  --staff-main-padding-x: 8px;
+  --staff-main-margin-y: 8px;
+  --staff-panel-width: 660px;
+  --staff-panel-height: 320px;
+  --staff-lane-columns: repeat(2, minmax(0, 1fr));
+  --staff-vehicle-card-columns: repeat(2, minmax(0, 1fr));
+  --staff-footer-button-width: 156px;
+  --staff-footer-button-min-width: 128px;
+  --staff-header-block-min-height: 88px;
+  --staff-header-padding-y: 8px;
+  --staff-header-padding-x: 12px;
+  --staff-header-title-font: 13px;
+  --staff-header-brand-font: 17px;
+  --staff-header-subtitle-font: 12px;
+  --staff-header-value-font: 21px;
+  --staff-header-number-font: 18px;
+  --staff-header-chip-font: 12px;
+}
+
+body,
+#root {
+  min-height: 100vh;
+}
