@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "start": "node src/server.js",
-    "dev": "nodemon src/server.js",
+    "start": "chcp 65001 > nul && node src/server.js",
+    "dev": "chcp 65001 > nul && nodemon src/server.js",
     "seed": "node src/utils/seed.js",
     "seed:staff-demo": "node src/utils/seed_staff_demo.js",
     "import:accounts": "node src/utils/import_accounts.js"

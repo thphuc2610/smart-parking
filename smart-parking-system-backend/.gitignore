@@ -4,3 +4,27 @@ node_modules/
 payment.log
 server_output.log
 server_output_v2.log
+
+# Ảnh tạm thời - snapshot & debug LPR
+src/public/uploads/snapshots/
+debug_plates/
+
+# Model AI (file lớn, không cần commit)
+src/services/ai/models/*.pt
+src/services/ai/models/*.onnx
+
+# Python cache
+src/services/ai/__pycache__/
+**/__pycache__/
+*.pyc
+
+# Script tiện ích tạm thời
+delete_today_sessions.js
+test_*.py
+test_*.js
+*.tmp.js
+
+# Ảnh test rác ở root
+*.jpg
+*.jpeg
+*.png

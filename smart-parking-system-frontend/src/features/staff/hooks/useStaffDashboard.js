@@ -86,7 +86,7 @@ export const useStaffDashboard = () => {
       setDisplayEntryVehicle(latestEntry);
       setTimeout(() => {
          setDisplayEntryVehicle(current => current?._id === latestEntry._id ? null : current);
-      }, 20000);
+      }, 5000);
     }
 
     if (latestExit && latestExit._id !== lastExitIdRef.current) {
@@ -94,7 +94,7 @@ export const useStaffDashboard = () => {
       setDisplayExitVehicle(latestExit);
       setTimeout(() => {
          setDisplayExitVehicle(current => current?._id === latestExit._id ? null : current);
-      }, 20000);
+      }, 5000);
     }
   }, [pendingEntries, activeSessions, completedSessions]);
 

@@ -3,6 +3,7 @@ const Device = require('../../models/Device');
 const HikvisionEvent = require('../../models/HikvisionEvent');
 const ParkingSession = require('../../models/ParkingSession');
 const { simulateDeviceCommand } = require('../devices/deviceCommandService');
+const { normalizeRawHikvisionEvent } = require('./hikvisionEventParser');
 
 const normalizeText = (value) => String(value || '').trim();
 
@@ -55,6 +56,17 @@ const extractPictureUrl = (source = {}, anpr = {}) =>
   );
 
 const normalizeEventPayload = (payload = {}) => {
+  if (typeof payload === 'string' || typeof payload.rawPayload === 'string') {
+    const normalizedRaw = normalizeRawHikvisionEvent(payload.rawPayload || payload, {
+      _id: payload.deviceId || payload.cameraId || null,
+      parkingId: payload.parkingId || null,
+      config: {},
+    }, { direction: payload.direction || 'in' });
+    if (normalizedRaw) {
+      payload = normalizedRaw;
+    }
+  }
+
   const source = payload.event || payload.data || payload;
   const anpr = extractAnprNode(source);
 
@@ -168,6 +180,20 @@ const resolveDeviceCameraContext = async ({ deviceId, parkingId = null } = {}) =
   };
 };
 
+const isInboundDirection = (value) => {
+  const direction = normalizeText(value).toLowerCase();
+  return !direction || direction === 'in' || direction === 'entry' || direction === 'vao' || direction === 'vào';
+};
+
+const isUnknownPlate = (plateNumber) => normalizePlate(plateNumber).startsWith('UNKNOWN');
+
+const mapAiVehicleType = (value) => {
+  const type = normalizeText(value).toLowerCase();
+  if (['car', 'bus', 'truck', 'fourwheeler', 'heavyvehicle'].includes(type)) return 'fourWheeler';
+  if (['motorcycle', 'motorbike', 'twowheeler', 'scooter'].includes(type)) return 'twoWheeler';
+  if (['bicycle', 'bike'].includes(type)) return 'bicycle';
+  return 'fourWheeler';
+};
 const findMatchByPlate = async ({ parkingId, plateNumber }) => {
   if (!plateNumber) {
     return { matchedBookingId: null, matchedSessionId: null, reviewStatus: 'pending' };
@@ -237,6 +263,42 @@ const persistEvent = async (payload = {}, actorId = null) => {
     plateNumber: normalized.plateNumber,
   });
 
+  if (
+    normalized.plateNumber &&
+    !isUnknownPlate(normalized.plateNumber) &&
+    isInboundDirection(normalized.direction) &&
+    matchInfo.matchedSessionId
+  ) {
+    return {
+      skipped: true,
+      reason: 'duplicate_active_plate',
+      matchedSessionId: matchInfo.matchedSessionId,
+      plateNumber: normalized.plateNumber,
+    };
+  }
+
+  if (
+    isUnknownPlate(normalized.plateNumber) &&
+    isInboundDirection(normalized.direction) &&
+    normalized.deviceId
+  ) {
+    const recentUnknown = await ParkingSession.findOne({
+      entryDeviceId: normalized.deviceId,
+      vehicleNumber: /^UNKNOWN-/,
+      status: { $in: ['active', 'overstay'] },
+      entryTime: { $gte: new Date(Date.now() - 60 * 1000) },
+    }).select('_id vehicleNumber');
+
+    if (recentUnknown) {
+      return {
+        skipped: true,
+        reason: 'duplicate_recent_unknown',
+        matchedSessionId: recentUnknown._id,
+        plateNumber: recentUnknown.vehicleNumber,
+      };
+    }
+  }
+
   const event = await HikvisionEvent.create({
     parkingId: parkingId || null,
     deviceId: device?._id || normalized.deviceId || null,
@@ -289,7 +351,7 @@ const persistEvent = async (payload = {}, actorId = null) => {
     try {
       // 1. TÃ¬m 1 Slot cÃ²n trá»‘ng trong bÃ£i xe
       const Slot = require('../../models/Slot');
-      const vType = payload.vehicleType === 'car' ? 'fourWheeler' : 'twoWheeler';
+      const vType = mapAiVehicleType(payload.vehicleType);
       const availableSlot = await Slot.findOne({
         parkingId: parkingId,
         status: 'available',
@@ -306,6 +368,7 @@ const persistEvent = async (payload = {}, actorId = null) => {
           status: 'active',
           entryMethod: 'walkin',
           entryVerifiedBy: actorId || null,
+          entryDeviceId: device?._id || normalized.deviceId || null,
           entryImageUrl: normalized.snapshotUrl, // áº¢nh toÃ n cáº£nh
           snapshotUrl: normalized.snapshotUrl,   // áº¢nh toÃ n cáº£nh (Dá»± phÃ²ng)
           plateCropUrl: normalized.plateCropUrl,   // áº¢nh biá»ƒn sá»‘
@@ -514,5 +577,7 @@ module.exports = {
   resolveDeviceCameraContext,
   triggerBarrierOpen,
 };
+
+
 
 

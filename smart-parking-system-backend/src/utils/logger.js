@@ -1,4 +1,4 @@
-const fs = require('fs');
+﻿const fs = require('fs');
 const path = require('path');
 
 const LOG_ROOT = path.resolve(__dirname, '../../logs');
@@ -7,6 +7,7 @@ const LEVELS = {
   info: 'info',
   warn: 'warn',
   error: 'error',
+  debug: 'debug',
   request: 'request',
   device: 'device',
   payment: 'payment',
@@ -29,6 +30,27 @@ const getLogPath = (level, date = new Date()) => {
   const dir = ensureLogDir(date);
   return path.join(dir, `${level}-log-0.log`);
 };
+
+const safeConsoleLog = (...args) => {
+  try {
+    console.log(...args);
+  } catch (error) {
+    if (error?.code !== 'EPIPE') {
+      try { console.error('Console log failed:', error); } catch (_) {}
+    }
+  }
+};
+
+const safeConsoleError = (...args) => {
+  try {
+    console.error(...args);
+  } catch (_) {}
+};
+
+process.stdout?.on?.('error', (error) => {
+  if (error.code !== 'EPIPE') safeConsoleError('stdout error:', error);
+});
+process.stderr?.on?.('error', () => {});
 
 const normalizeError = (error) => {
   if (!error) return undefined;
@@ -57,10 +79,10 @@ const writeLog = (level, message, meta = {}) => {
   }
 
   const line = `${JSON.stringify(entry)}\n`;
-  console.log(`[${normalizedLevel.toUpperCase()}] ${message}`, meta.error ? meta.error : '');
+  safeConsoleLog(`[${normalizedLevel.toUpperCase()}] ${message}`, meta.error ? meta.error : '');
   fs.appendFile(getLogPath(normalizedLevel, now), line, (error) => {
     if (error) {
-      console.error('Failed to write log:', error);
+      safeConsoleError('Failed to write log:', error);
     }
   });
 };
@@ -69,8 +91,10 @@ module.exports = {
   info: (message, meta) => writeLog(LEVELS.info, message, meta),
   warn: (message, meta) => writeLog(LEVELS.warn, message, meta),
   error: (message, meta) => writeLog(LEVELS.error, message, meta),
+  debug: (message, meta) => writeLog(LEVELS.debug, message, meta),
   request: (message, meta) => writeLog(LEVELS.request, message, meta),
   device: (message, meta) => writeLog(LEVELS.device, message, meta),
   payment: (message, meta) => writeLog(LEVELS.payment, message, meta),
   writeLog,
 };
+

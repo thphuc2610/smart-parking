@@ -1,4 +1,4 @@
-const { spawn } = require('child_process');
+﻿const { spawn } = require('child_process');
 const path = require('path');
 const Device = require('../../models/Device');
 const logger = require('../../utils/logger');
@@ -43,15 +43,31 @@ class AIManagerService {
       '--device', deviceId,
       '--direction', direction
     ], {
-      env: { ...process.env, PYTHONIOENCODING: 'utf-8' }
+      env: {
+        ...process.env,
+        PYTHONIOENCODING: 'utf-8',
+        PYTHONUTF8: '1',
+        PYTHONUNBUFFERED: '1',
+      },
+      windowsHide: true,
     });
+
+    let duplicateWorker = false;
+    aiWorker.stdout.setEncoding('utf8');
+    aiWorker.stderr.setEncoding('utf8');
 
     aiWorker.on('error', (err) => {
       console.error(`[AI Manager] Failed to start worker for ${camera.name}:`, err);
     });
 
     aiWorker.stdout.on('data', (data) => {
-      console.log(`[AI Worker ${camera.name}]: ${data}`);
+      const msg = data.toString();
+      if (msg.includes('already running')) {
+        duplicateWorker = true;
+      }
+      msg.split(/\r?\n/).filter(Boolean).forEach((line) => {
+        console.log(`[AI Worker ${camera.name}]: ${line}`);
+      });
     });
 
     aiWorker.stderr.on('data', (data) => {
@@ -62,6 +78,11 @@ class AIManagerService {
     });
 
     aiWorker.on('close', (code) => {
+      if (duplicateWorker && code === 0) {
+        logger.warn(`AI Worker [${camera.name}] is already running. Keeping existing worker.`);
+        this.processes.delete(deviceId);
+        return;
+      }
       logger.warn(`AI Worker [${camera.name}] exited with code ${code}. Restarting in 10s...`);
       this.processes.delete(deviceId);
       setTimeout(() => this.startWorker(camera), 10000);
@@ -80,3 +101,6 @@ class AIManagerService {
 }
 
 module.exports = new AIManagerService();
+
+
+

@@ -1,9 +1,16 @@
 export const vehicleTypeLabelMap = {
-  twoWheeler: "Xe máy",
+  car:          "Ô tô",
+  truck:        "Ô tô",
+  bus:          "Ô tô",
+  motorcycle:   "Xe máy",
+  motorbike:    "Xe máy",
+  scooter:      "Xe máy",
+  twoWheeler:   "Xe máy",
   threeWheeler: "Xe 3 bánh",
-  fourWheeler: "Ô tô",
+  fourWheeler:  "Ô tô",
   heavyVehicle: "Xe tải / xe lớn",
-  bicycle: "Xe đạp",
+  bicycle:      "Xe đạp",
+  unknown:      "Chưa xác định",
 };
 
 const emptyVehicleStats = {
@@ -14,18 +21,17 @@ const emptyVehicleStats = {
 };
 
 export const getVehicleGroup = (vehicle) => {
-  if (vehicle?.vehicleType === "fourWheeler") return "fourWheeler";
-  if (vehicle?.vehicleType === "twoWheeler") return "twoWheeler";
-  if (vehicle?.vehicleType === "bicycle") return "bicycle";
-
-  return "twoWheeler";
+  const type = String(vehicle?.vehicleType || "").toLowerCase();
+  if (["fourwheeler", "heavyvehicle", "car", "truck", "bus"].includes(type)) return "fourWheeler";
+  if (["twowheeler", "motorcycle", "motorbike", "scooter"].includes(type)) return "twoWheeler";
+  if (type === "bicycle" || type === "bike") return "bicycle";
+  return "fourWheeler";
 };
 
 export const buildVehicleStats = (vehicles) =>
   vehicles.reduce(
     (acc, vehicle) => {
       const group = getVehicleGroup(vehicle);
-
       acc.total += 1;
       acc[group] += 1;
       return acc;

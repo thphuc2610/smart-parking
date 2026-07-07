@@ -5,6 +5,7 @@ const {
   triggerBarrierOpen,
 } = require('../services/hikvision/hikvisionService');
 const { startCameraStream } = require('../services/hikvision/cameraStreamService');
+const hikvisionEventStream = require('../services/hikvision/hikvisionEventStreamService');
 const logger = require('../utils/logger');
 
 exports.getMonitorSummary = async (req, res) => {
@@ -50,7 +51,15 @@ exports.listEvents = async (req, res) => {
 
 exports.ingestEvent = async (req, res) => {
   try {
-    const result = await persistEvent(req.body, req.user?.userId || null);
+    const payload = typeof req.body === 'string'
+      ? {
+          rawPayload: req.body,
+          deviceId: req.query.deviceId,
+          parkingId: req.query.parkingId,
+          direction: req.query.direction,
+        }
+      : req.body;
+    const result = await persistEvent(payload, req.user?.userId || null);
 
     return res.status(201).json({
       success: true,
@@ -65,6 +74,29 @@ exports.ingestEvent = async (req, res) => {
       message: 'Server error',
       error: error.message,
     });
+  }
+};
+
+exports.ingestWebhookEvent = async (req, res) => {
+  try {
+    const apiKey = req.headers['x-api-key'] || req.query.apiKey;
+    if (apiKey !== process.env.AI_API_KEY && apiKey !== 'smart-parking-ai-secret-key') {
+      return res.status(401).json({ success: false, message: 'Invalid API key' });
+    }
+
+    const payload = typeof req.body === 'string'
+      ? {
+          rawPayload: req.body,
+          deviceId: req.query.deviceId,
+          parkingId: req.query.parkingId,
+          direction: req.query.direction,
+        }
+      : req.body;
+    const result = await persistEvent(payload, null);
+    return res.status(201).json({ success: true, data: result });
+  } catch (error) {
+    logger.error('Hikvision webhook ingest error', { error });
+    return res.status(500).json({ success: false, message: error.message });
   }
 };
 
@@ -146,3 +178,24 @@ exports.startStream = async (req, res) => {
   }
 };
 
+exports.getEventStreamStatus = async (req, res) => {
+  return res.status(200).json({
+    success: true,
+    data: hikvisionEventStream.getStatus(),
+  });
+};
+
+exports.startEventStreams = async (req, res) => {
+  try {
+    await hikvisionEventStream.startAll();
+    return res.status(200).json({ success: true, data: hikvisionEventStream.getStatus() });
+  } catch (error) {
+    logger.error('Start Hikvision event streams error', { error });
+    return res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+exports.stopEventStreams = async (req, res) => {
+  hikvisionEventStream.stopAll();
+  return res.status(200).json({ success: true, data: [] });
+};

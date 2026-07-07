@@ -5,12 +5,22 @@ const logger = require('../utils/logger');
 const Device = require('../models/Device');
 
 /**
- * Tiáº¿p nháº­n dá»¯ liá»‡u nháº­n diá»‡n biá»ƒn sá»‘ tá»« AI Service (YOLOv5)
+ * Tiếp nhận dữ liệu nhận diện biển số từ AI Service (YOLOv8)
  */
 exports.ingestDetection = async (req, res) => {
   try {
     const { deviceId, plate, vehicleType, fullImageBase64, plateImageBase64, direction, confidence, laneNo, plateNumber, snapshotUrl, ocrText, detectionStatus } = req.body;
     const finalPlate = plate || plateNumber;
+
+    const plateKey = String(finalPlate || '').replace(/[^A-Za-z0-9]/g, '');
+    const overlayPlate = /^(CAMERA|CAM|CM|CME|CMR|CM\d|ACM|KCM)/i.test(plateKey)
+      || /^0?1011970/i.test(plateKey)
+      || /1970/i.test(plateKey)
+      || /THU/i.test(plateKey);
+    if (!finalPlate || /^UNKNOWN/i.test(finalPlate) || plateKey.length < 5 || overlayPlate) {
+      logger.warn(`AI Detection ignored: invalid plate for device ${deviceId}`);
+      return res.status(202).json({ success: true, ignored: true, reason: 'invalid_plate' });
+    }
 
     let savedSnapshotUrl = snapshotUrl || '';
     let savedPlateCropUrl = '';
@@ -21,11 +31,11 @@ exports.ingestDetection = async (req, res) => {
       fs.mkdirSync(uploadDir, { recursive: true });
     }
 
-    // 0. Láº¥y thÃ´ng tin Parking ID tá»« Device ID
+    // 0. Lấy thông tin Parking ID từ Device ID
     const device = await Device.findById(deviceId);
     const parkingId = device ? device.parkingId : null;
 
-    // 1. LÆ°u áº£nh tá»•ng thá»ƒ (Full Frame)
+    // 1. Lưu ảnh tổng thể (Full Frame)
     if (fullImageBase64) {
       try {
         const base64Data = fullImageBase64.replace(/^data:image\/\w+;base64,/, '');
@@ -33,10 +43,10 @@ exports.ingestDetection = async (req, res) => {
         const filePath = path.join(uploadDir, fileName);
         fs.writeFileSync(filePath, base64Data, 'base64');
         savedSnapshotUrl = `http://localhost:5000/public/uploads/snapshots/${fileName}`;
-      } catch (e) { console.error('Lá»—i lÆ°u áº£nh tá»•ng thá»ƒ:', e); }
+      } catch (e) { console.error('Lỗi lưu ảnh tổng thể:', e); }
     }
 
-    // 2. LÆ°u áº£nh cáº¯t biá»ƒn sá»‘ (Plate Crop)
+    // 2. Lưu ảnh cắt biển số (Plate Crop)
     if (plateImageBase64) {
       try {
         const base64Data = plateImageBase64.replace(/^data:image\/\w+;base64,/, '');
@@ -44,10 +54,10 @@ exports.ingestDetection = async (req, res) => {
         const filePath = path.join(uploadDir, fileName);
         fs.writeFileSync(filePath, base64Data, 'base64');
         savedPlateCropUrl = `http://localhost:5000/public/uploads/snapshots/${fileName}`;
-      } catch (e) { console.error('Lá»—i lÆ°u áº£nh biá»ƒn sá»‘:', e); }
+      } catch (e) { console.error('Lỗi lưu ảnh biển số:', e); }
     }
 
-    // 4. CHUáº¨N HÃ“A VÃ€ LÆ¯U VÃ€O DATABASE
+    // 4. Chuẩn hóa và lưu vào database
     try {
         const simulatedPayload = {
             deviceId,
@@ -81,7 +91,7 @@ exports.ingestDetection = async (req, res) => {
 };
 
 /**
- * Láº¥y cáº¥u hÃ¬nh thiáº¿t bá»‹ (RTSP, Username, Password) cho AI Service
+ * Lấy cấu hình thiết bị (RTSP, username, password) cho AI Service
  */
 exports.getDeviceConfig = async (req, res) => {
   try {
@@ -100,7 +110,7 @@ exports.getDeviceConfig = async (req, res) => {
     const pass = hikConfig.password || '';
     const channel = hikConfig.channelId || '101';
 
-    // MÃ£ hÃ³a máº­t kháº©u Ä‘á»ƒ Ä‘Æ°a vÃ o URL náº¿u cÃ³ kÃ½ tá»± Ä‘áº·c biá»‡t nhÆ° @
+    // Mã hóa mật khẩu để đưa vào URL nếu có ký tự đặc biệt như @
     const encodedPass = encodeURIComponent(pass);
     const rtspUrl = `rtsp://${user}:${encodedPass}@${ip}:554/Streaming/Channels/${channel}`;
 

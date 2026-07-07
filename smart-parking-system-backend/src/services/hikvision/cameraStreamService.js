@@ -1,4 +1,4 @@
-const Stream = require('node-rtsp-stream');
+﻿const Stream = require('node-rtsp-stream');
 const Device = require('../../models/Device');
 
 // Inject ffmpeg-static path so node-rtsp-stream can find it without system install
@@ -84,7 +84,8 @@ const startCameraStream = async (deviceId) => {
         ffmpegPath,
         ffmpegOptions: {
           '-rtsp_transport': 'tcp',
-          '-stats': '',
+          '-nostats': '',
+          '-loglevel': 'warning',
           '-r': 25,
           '-reconnect': '1',
           '-reconnect_at_eof': '1',
@@ -123,31 +124,31 @@ const startCameraStream = async (deviceId) => {
       });
 
       if (stream.stream) {
-        // Watchdog: Giám sát luồng dữ liệu thực tế từ FFmpeg
+        // Watchdog: GiÃ¡m sÃ¡t luá»“ng dá»¯ liá»‡u thá»±c táº¿ tá»« FFmpeg
         let lastData = Date.now();
         
-        // Cập nhật lastData khi có dữ liệu mới hoặc frame mới
+        // Cáº­p nháº­t lastData khi cÃ³ dá»¯ liá»‡u má»›i hoáº·c frame má»›i
         stream.stream.stdout.on('data', () => { lastData = Date.now(); });
         stream.stream.stderr.on('data', (data) => { 
           const msg = data.toString();
-          // Cập nhật lastData nếu thấy log frame (FFmpeg đang xử lý hình ảnh)
+          // Cáº­p nháº­t lastData náº¿u tháº¥y log frame (FFmpeg Ä‘ang xá»­ lÃ½ hÃ¬nh áº£nh)
           if (msg.includes('frame=')) {
             lastData = Date.now();
           }
           
-          // Bắt các lỗi kết nối mạng cụ thể
+          // Báº¯t cÃ¡c lá»—i káº¿t ná»‘i máº¡ng cá»¥ thá»ƒ
           if (msg.includes('Error number -10054 occurred') || msg.includes('Connection refused')) {
-            console.log(`[WATCHDOG] Mất kết nối mạng cho thiết bị ${deviceId}`);
+            console.log(`[WATCHDOG] Máº¥t káº¿t ná»‘i máº¡ng cho thiáº¿t bá»‹ ${deviceId}`);
             Device.findByIdAndUpdate(deviceId, { status: 'offline' }).exec();
           }
         });
 
-        // Kiểm tra định kỳ mỗi 2 giây
+        // Kiá»ƒm tra Ä‘á»‹nh ká»³ má»—i 2 giÃ¢y
         const watchdogInterval = setInterval(async () => {
           const timeSinceLastData = Date.now() - lastData;
-          // Nếu quá 8 giây không có frame mới nhưng vẫn còn tiến trình
+          // Náº¿u quÃ¡ 8 giÃ¢y khÃ´ng cÃ³ frame má»›i nhÆ°ng váº«n cÃ²n tiáº¿n trÃ¬nh
           if (timeSinceLastData > 8000) { 
-            console.log(`[WATCHDOG] Camera ${deviceId} bị lỗi tín hiệu (No frames for 8s).`);
+            console.log(`[WATCHDOG] Camera ${deviceId} bá»‹ lá»—i tÃ­n hiá»‡u (No frames for 8s).`);
             await Device.findByIdAndUpdate(deviceId, { status: 'error' });
             try { stream.stop(); } catch(e) {}
             delete activeStreams[deviceId];
@@ -159,11 +160,11 @@ const startCameraStream = async (deviceId) => {
           clearInterval(watchdogInterval);
           console.log(`FFmpeg process closed with code ${code} for device: ${deviceId}`);
           
-          // Khi đóng tiến trình, kiểm tra xem là lỗi mạng (offline) hay lỗi tín hiệu (error)
+          // Khi Ä‘Ã³ng tiáº¿n trÃ¬nh, kiá»ƒm tra xem lÃ  lá»—i máº¡ng (offline) hay lá»—i tÃ­n hiá»‡u (error)
           const currentDevice = await Device.findById(deviceId);
           if (currentDevice && currentDevice.status !== 'maintenance') {
-            // Nếu code != 0 thường là do lỗi kết nối đột ngột (rút điện)
-            const newStatus = code === 0 ? 'offline' : 'offline'; // Mặc định về offline nếu đóng
+            // Náº¿u code != 0 thÆ°á»ng lÃ  do lá»—i káº¿t ná»‘i Ä‘á»™t ngá»™t (rÃºt Ä‘iá»‡n)
+            const newStatus = code === 0 ? 'offline' : 'offline'; // Máº·c Ä‘á»‹nh vá» offline náº¿u Ä‘Ã³ng
             await Device.findByIdAndUpdate(deviceId, { status: newStatus });
           }
           delete activeStreams[deviceId];
@@ -209,3 +210,5 @@ const getStreamStatus = () => {
 };
 
 module.exports = { startCameraStream, getStreamStatus };
+
+

@@ -1,13 +1,14 @@
 const mqtt = require('mqtt');
 const logger = require('../utils/logger');
+const Slot = require('../models/Slot');
 
 let client = null;
 
 const connectMQTT = () => {
   const brokerUrl = process.env.MQTT_BROKER_URL;
-  
+
   if (!brokerUrl) {
-    logger.warn('⚠️ MQTT_BROKER_URL not defined in .env. Skipping MQTT connection.');
+    logger.warn('MQTT_BROKER_URL not defined in .env. Skipping MQTT connection.');
     return null;
   }
 
@@ -19,21 +20,21 @@ const connectMQTT = () => {
     reconnectPeriod: 5000,
   };
 
-  logger.info(`📡 Connecting to MQTT Broker: ${brokerUrl}...`);
+  logger.info(`Connecting to MQTT Broker: ${brokerUrl}...`);
   client = mqtt.connect(brokerUrl, options);
 
   client.on('connect', () => {
-    logger.info('✅ Connected to MQTT Broker (EMQX/MQTTX).');
+    logger.info('Connected to MQTT Broker (EMQX/MQTTX).');
     const baseTopic = process.env.MQTT_BASE_TOPIC || 'smart_parking';
     client.subscribe(`${baseTopic}/#`, (err) => {
       if (!err) {
-        logger.info(`📡 Subscribed to MQTT topic: ${baseTopic}/#`);
+        logger.info(`Subscribed to MQTT topic: ${baseTopic}/#`);
       }
     });
   });
 
   client.on('error', (err) => {
-    logger.error(`❌ MQTT Connection Error: ${err.message || err}`);
+    logger.error(`MQTT Connection Error: ${err.message || err}`);
   });
 
   client.on('message', (topic, message) => {
@@ -43,15 +44,11 @@ const connectMQTT = () => {
   return client;
 };
 
-const Slot = require('../models/Slot');
-
 const handleIncomingMessage = async (topic, payload) => {
   try {
     const data = JSON.parse(payload);
-    logger.debug(`📩 MQTT Message: [${topic}]`, data);
-    
-    // Topic: smart_parking/slot/update
-    // Payload: { "slotNumber": "A001", "status": "occupied" }
+    logger.debug(`MQTT Message: [${topic}]`, data);
+
     if (topic.endsWith('slot/update')) {
       const { slotNumber, status } = data;
       if (slotNumber && status) {
@@ -61,23 +58,24 @@ const handleIncomingMessage = async (topic, payload) => {
           { new: true }
         );
         if (result) {
-          logger.info(`✅ Updated Slot ${slotNumber} to ${status} via MQTT`);
+          logger.info(`Updated Slot ${slotNumber} to ${status} via MQTT`);
         }
       }
     }
   } catch (e) {
-    logger.warn(`📩 MQTT raw message: [${topic}] ${payload}`);
+    logger.warn(`MQTT raw message: [${topic}] ${payload}`);
   }
 };
 
 const publish = (topic, payload) => {
   if (!client || !client.connected) {
-    logger.warn('⚠️ MQTT Client not connected. Cannot publish.');
+    logger.warn('MQTT Client not connected. Cannot publish.');
     return false;
   }
+
   const fullTopic = `${process.env.MQTT_BASE_TOPIC || 'smart_parking'}/${topic}`;
   client.publish(fullTopic, JSON.stringify(payload), { qos: 1 });
-  logger.info(`📤 MQTT Publish: [${fullTopic}]`, payload);
+  logger.info(`MQTT Publish: [${fullTopic}]`, payload);
   return true;
 };
 

@@ -1,11 +1,11 @@
-const mongoose = require("mongoose");
+const mongoose = require('mongoose');
 
 const connectDB = async () => {
   try {
     await mongoose.connect(process.env.MONGO_URI);
-    console.log("🚀 MongoDB Connected Successfully");
+    console.log('MongoDB đã kết nối thành công');
   } catch (error) {
-    console.error("❌ MongoDB Connection Error:", error.message);
+    console.error('Lỗi kết nối MongoDB:', error.message);
     process.exit(1);
   }
 };

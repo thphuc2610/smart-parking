@@ -3,7 +3,6 @@ const path = require('path');
 const cors = require('cors');
 const dotenv = require('dotenv');
 
-// Load environment variables first!
 dotenv.config();
 
 const connectDB = require('./config/db');
@@ -13,18 +12,17 @@ const { connectMQTT } = require('./services/mqttService');
 const startBookingCron = require('./services/bookingCron');
 const { startHealthMonitor } = require('./services/devices/healthMonitorService');
 const aiManager = require('./services/ai/aiManagerService');
+const hikvisionEventStream = require('./services/hikvision/hikvisionEventStreamService');
 
-// Initialize express app
 const app = express();
 
-// ===== MIDDLEWARE =====
 app.use(cors());
+app.use(express.text({ type: ['application/xml', 'text/xml', '*/xml'], limit: '10mb' }));
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ limit: '50mb', extended: true }));
 app.use('/public', express.static(path.join(__dirname, 'public')));
 app.use(requestLogger);
 
-// ===== ROUTES =====
 const authRoutes = require('./routes/authRoutes');
 const parkingRoutes = require('./routes/parkingRoutes');
 const bookingRoutes = require('./routes/bookingRoutes');
@@ -37,7 +35,6 @@ const deviceRoutes = require('./routes/deviceRoutes');
 const hikvisionRoutes = require('./routes/hikvisionRoutes');
 const aiRoutes = require('./routes/aiRoutes');
 
-// Health check
 app.get('/', (req, res) => {
   res.status(200).json({
     success: true,
@@ -46,7 +43,6 @@ app.get('/', (req, res) => {
   });
 });
 
-// API Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/parking', parkingRoutes);
 app.use('/api/bookings', bookingRoutes);
@@ -59,7 +55,6 @@ app.use('/api/devices', deviceRoutes);
 app.use('/api/hikvision', hikvisionRoutes);
 app.use('/api/ai', aiRoutes);
 
-// ===== ERROR HANDLING =====
 app.use((err, req, res, next) => {
   err.statusCode = err.statusCode || 500;
   err.status = err.status || 'error';
@@ -81,7 +76,6 @@ app.use((err, req, res, next) => {
   });
 });
 
-// 404 handler
 app.use((req, res) => {
   logger.warn('Route not found', {
     method: req.method,
@@ -95,35 +89,37 @@ app.use((req, res) => {
   });
 });
 
-// ===== START SERVER =====
 const startServer = async () => {
   try {
-    // Connect to MongoDB
     await connectDB();
 
-    // Start Internal MQTT Broker first
     const { startInternalBroker } = require('./services/mqttBroker');
     await startInternalBroker();
 
-    // Connect to MQTT Broker (Now it connects to our internal one)
     connectMQTT();
-
-    // Start Cron Jobs
     startBookingCron();
     startHealthMonitor();
 
-    // Start Server
     const PORT = process.env.PORT || 5000;
     app.listen(PORT, () => {
       console.log(`
-✅ Smart Vehicle Parking Backend Running
-🚀 Port: ${PORT}
-🌍 Mode: ${process.env.NODE_ENV || 'development'}
-📊 MongoDB Connected
+Smart Vehicle Parking Backend đang chạy
+Port: ${PORT}
+Môi trường: ${process.env.NODE_ENV || 'development'}
+MongoDB: đã kết nối
       `);
-      
-      // Start AI Workers after server is ready
-      aiManager.startAll();
+
+      if (process.env.HIKVISION_EVENT_STREAM !== 'false') {
+        hikvisionEventStream.startAll().catch((error) => {
+          logger.error('Failed to start Hikvision event streams', { error });
+        });
+      }
+
+      if (process.env.ENABLE_AI_LPR === 'true') {
+        aiManager.startAll();
+      } else {
+        logger.info('AI LPR workers disabled. Set ENABLE_AI_LPR=true to enable RTSP OCR fallback.');
+      }
     });
   } catch (err) {
     console.error('Failed to initialize services:', err);

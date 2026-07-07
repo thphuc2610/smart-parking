@@ -1,4 +1,4 @@
-const Booking = require('../models/Booking');
+﻿const Booking = require('../models/Booking');
 const Slot = require('../models/Slot');
 const ParkingLot = require('../models/ParkingLot');
 const ParkingSession = require('../models/ParkingSession');
@@ -29,9 +29,11 @@ const emptyVehicleStats = () => ({
 });
 
 const getVehicleGroup = (vehicleType) => {
-  if (vehicleType === 'fourWheeler' || vehicleType === 'heavyVehicle') return 'fourWheeler';
-  if (vehicleType === 'bicycle') return 'bicycle';
-  return 'twoWheeler';
+  const type = String(vehicleType || '').toLowerCase();
+  if (['fourwheeler', 'heavyvehicle', 'car', 'truck', 'bus'].includes(type)) return 'fourWheeler';
+  if (['twowheeler', 'motorcycle', 'motorbike', 'scooter'].includes(type)) return 'twoWheeler';
+  if (type === 'bicycle' || type === 'bike') return 'bicycle';
+  return 'fourWheeler';
 };
 
 // Gom so luong xe theo tong, oto, xe may va xe dap de hien thi o header.
@@ -712,7 +714,8 @@ exports.getStaffUsers = async (req, res) => {
     logger.error('Failed to get staff users', { error: error.message });
     return res.status(500).json({
       success: false,
-      message: 'Lỗi server'
+      message: 'Lá»—i server'
     });
   }
 };
+
